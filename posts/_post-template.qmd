@@ -21,7 +21,7 @@ Controlled category list (use one or more, exact spelling):
   Health Financing | Global Health | Political Economy |
   Data Visualization | Supply Chain Management |
   Tax & Domestic Resource Mobilisation | Vaccines & Immunisation |
-  Maternal & Child Health
+  Maternal & Child Health | Personal Reflections
 
 LinkedIn -> Markdown cheatsheet:
   - Leave a BLANK LINE between paragraphs (Markdown needs it).
