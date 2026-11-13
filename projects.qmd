@@ -10,6 +10,25 @@ standalone interactive story, built in R, D3 or Svelte and hosted separately.
 
 ::: {.mk-entry}
 ::: {.mk-entry__thumb}
+[![](assets/projects/most-of-us-come-home.jpg){fig-alt="Title card of Most of Us Come Home: an open door with warm light falling across the floor"}](/lab/most-of-us-come-home/)
+:::
+::: {.mk-entry__body}
+[PERSONAL DATA STORY, MIGRATION, 54 COUNTRIES]{.mk-entry__meta}
+
+### [Most of Us Come Home](/lab/most-of-us-come-home/)
+
+How Africans really get to America, why the doors are closing, and what the
+numbers say about who stays. It starts with my own student visa in 2007 and
+follows the six ways in, through the lottery, family, work, refuge, the border
+and the visitor visa, as they narrowed in 2025 and 2026. Pick your country and
+see each door from where you stand.
+
+[Explore the story →](/lab/most-of-us-come-home/)
+:::
+:::
+
+::: {.mk-entry}
+::: {.mk-entry__thumb}
 [![](assets/projects/malaria-uganda.jpg){fig-alt="Dots for Uganda's population in 2000 and 2025, with the people who had malaria in red"}](/lab/malaria-in-uganda/)
 :::
 ::: {.mk-entry__body}
