@@ -888,6 +888,7 @@ const countOf = (who) => Object.keys(data[who].open).length;
 
 /* ---------- state ---------- */
 let who = null, mode = 'open', target = null, current = null, lastLetter = null;
+var demoMode = false;
 const live = {};
 document.querySelectorAll('#stash .avatar').forEach((a) => { live[a.dataset.who] = a; });
 
@@ -962,7 +963,18 @@ $('reset').addEventListener('click', () => {
 });
 
 /* play screen */
+function goFullscreen() {
+  // Chrome on a supervised tablet has no "Add to Home screen", so the game hides the browser bar itself
+  try {
+    const el = document.documentElement;
+    if (el.requestFullscreen && !document.fullscreenElement)
+      el.requestFullscreen({ navigationUI: 'hide' })
+        .then(() => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} })
+        .catch(() => {});
+  } catch (e) {}
+}
 function start(w) {
+  if (!demoMode) goFullscreen();
   who = w; mode = 'open'; target = null;
   $('who-name').textContent = NAMES[w]; $('who-dot').style.background = TINT[w];
   $('mode').textContent = '🔍 Find the letter';
@@ -1086,6 +1098,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 
 /* for screenshots while building: index.html#demo=play-prince / surprise-prince-A / album-crystal / find-crystal / party-prince */
 const demo = (location.hash.match(/demo=([a-z]+)-([a-z]+)(?:-([A-Z]))?/) || []);
+demoMode = !!demo[1];
 refreshStart();
 if (demo[1]) {
   const w = demo[2], L = demo[3];

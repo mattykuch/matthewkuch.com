@@ -1,5 +1,5 @@
 // Offline cache for the ABC Surprise Box. Bump VERSION when any file changes.
-const VERSION = 'abc-box-v1';
+const VERSION = 'abc-box-v2';
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const FILES = [
   './', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
