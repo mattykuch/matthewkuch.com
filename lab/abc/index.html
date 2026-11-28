@@ -49,6 +49,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .pick.prince { border-color: #bcd1ff; } .pick.prince .name { background: var(--blue); }
 .pick.crystal { border-color: #ffc4de; } .pick.crystal .name { background: var(--pink); }
 .pick .stars { font-size: 16px; color: #6b7a99; }
+:fullscreen .fs { display: none; }
 .tiny { position: fixed; right: 10px; bottom: 8px; font-size: 13px; color: #6b7a99; opacity: .7; padding: 8px; }
 
 /* ---------- play screen ---------- */
@@ -436,6 +437,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
     </button>
   </div>
   <button class="tiny" id="reset">parents: start again</button>
+  <button class="btn round fs" title="Full screen" style="position:fixed;left:10px;bottom:10px">⛶</button>
 </div>
 
 <!-- ===== play ===== -->
@@ -447,6 +449,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
     <div class="grow"></div>
     <button class="btn" id="mode">🔍 Find the letter</button>
     <button class="btn" id="to-album">⭐ Stickers</button>
+    <button class="btn round fs" title="Full screen">⛶</button>
   </div>
   <div class="arena">
     <div class="side" id="side">
@@ -973,6 +976,7 @@ function goFullscreen() {
         .catch(() => {});
   } catch (e) {}
 }
+document.querySelectorAll('.fs').forEach((b) => b.addEventListener('click', () => { sfx.tap(); goFullscreen(); }));
 function start(w) {
   if (!demoMode) goFullscreen();
   who = w; mode = 'open'; target = null;
