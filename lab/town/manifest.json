@@ -1,7 +1,7 @@
 {
-  "name": "ABC Surprise Box",
-  "short_name": "ABC Box",
-  "description": "Sheriff Prince and Sheriff Crystal open the ABC Surprise Box",
+  "name": "Surprise Town",
+  "short_name": "Surprise Town",
+  "description": "The Surprise Boxes, Firefighter School and Sheriff Academy",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
