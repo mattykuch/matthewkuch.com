@@ -1,5 +1,5 @@
 // Offline cache for Surprise Town. Bump VERSION when any page file changes (voice clips and pictures are cached as they are used).
-const VERSION = 'surprise-town-v3';
+const VERSION = 'surprise-town-v4';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './fonts/fredoka-600.woff2', './fonts/andika-700.woff2',
   ...'abcdefghijklmnopqrstuvwxyz'.split('').map((l) => `./voice/${l}.mp3`), './voice/m1.mp3', './voice/z1.mp3',
   ...'abcdefghijklmnp'.split('').map((l) => `./objects/${l}.png`)];
