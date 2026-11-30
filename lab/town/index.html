@@ -189,15 +189,21 @@ canvas.trace { background: #fff; border-radius: 24px; box-shadow: 0 10px 24px rg
 .numpad .tile { min-width: 0; width: min(11vh, 10vw); height: min(11vh, 10vw); font-size: min(6vh, 5.5vw); padding: 0; }
 .numpad .tile.minus { background: linear-gradient(#ffe6ef, #ffc4de); }
 .numpad .tile.ok { background: linear-gradient(#fff3c4, var(--gold)); }
-.lift-wrap { display: flex; gap: 3vw; align-items: stretch; justify-content: center; flex: 1; min-height: 0; width: 100%; }
-.building { display: flex; flex-direction: column-reverse; gap: 0; background: #c8d8ee; border-radius: 14px; padding: 6px; width: min(24vw, 240px); position: relative; }
-.floor { flex: 1; display: flex; align-items: center; justify-content: flex-start; padding: 0 10px; font-family: 'Andika', sans-serif; font-size: min(2.6vh, 2.2vw); background: #e9f1fb; border-top: 3px solid #c8d8ee; }
-.floor.ground { background: #cfead0; font-weight: 700; border-top: 4px solid #2fa84f; }
-.floor.below { background: #f2e4d2; }
-.floor.stop { background: var(--gold); }
-.lift { position: absolute; left: 56%; width: 40%; background: var(--blue); border: 3px solid #15306b; border-radius: 8px; transition: top .9s cubic-bezier(.4,0,.2,1); display: flex; align-items: flex-end; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.3); overflow: hidden; }
-.lift .avatar { height: 92%; width: auto; }
-.lift-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; }
+.dig-wrap { display: flex; gap: 3vw; align-items: stretch; justify-content: center; flex: 1; min-height: 0; width: 100%; }
+.scene { flex: none; height: 100%; aspect-ratio: 320 / 600; max-width: 30vw; border-radius: 14px; box-shadow: 0 8px 20px rgba(20,40,90,.16); background: #dff1ff; }
+.scene .mk { fill: #fff; stroke: #c8d8ee; stroke-width: 2; } .scene .mk.ground { fill: #cfead0; stroke: #2fa84f; stroke-width: 3; } .scene .mk.below { fill: #f6ead8; }
+.scene .mk.stop { fill: var(--gold); stroke: #c99a1e; }
+.scene .lab { font-family: 'Andika', sans-serif; font-size: 23px; font-weight: 700; fill: #223; pointer-events: none; } .scene .lab.ground { font-size: 15px; }
+.scene #climber { transition: transform .35s ease-out; }
+.scene .pulse { animation: mkpulse .9s ease-in-out infinite; }
+@keyframes mkpulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+.dig-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; min-width: 0; }
+.sidepick { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 60vw; }
+.sidepick .tile.num { min-width: min(11vh, 10vw); width: min(11vh, 10vw); height: min(11vh, 10vw); font-size: min(6vh, 5.5vw); }
+.sidepick .tile { flex-direction: column; gap: 2px; min-width: min(20vh, 15vw); height: min(17vh, 14vw); font-size: min(7vh, 5.5vw); line-height: 1; padding: 0 .4em; }
+.sidepick .tile small { font-family: 'Andika', sans-serif; font-size: min(2.4vh, 1.9vw); text-shadow: none; }
+.rule { font-family: 'Andika', sans-serif; font-size: min(3vh, 2.4vw); color: #15306b; background: rgba(255,255,255,.8); border-radius: 12px; padding: 4px 16px; }
+.rule.pulse { animation: mkpulse .9s ease-in-out infinite; }
 
 /* ---------- feedback overlays ---------- */
 .overlay { background: rgba(20,40,90,.45); align-items: center; justify-content: center; z-index: 5; }
@@ -255,7 +261,7 @@ canvas.trace { background: #fff; border-radius: 24px; box-shadow: 0 10px 24px rg
   .station { width: 28vw; }
   .side-avatar { height: 16vh; }
   .keys .tile { width: 9.5vw; height: 9.5vw; }
-  .lift-wrap { max-height: 60vh; } .building { width: 40vw; } .lift .avatar { max-width: 90%; }
+  .dig-wrap { max-height: 62vh; gap: 2vw; margin-left: 10vw; } .scene { height: auto; width: 34vw; max-width: none; align-self: center; } .sidepick { max-width: 56vw; }
   .story { max-width: 94vw; margin-left: 0; }
 }
 </style>
@@ -1172,8 +1178,8 @@ canvas.trace { background: #fff; border-radius: 24px; box-shadow: 0 10px 24px rg
 </svg>
 
 <script>
-const LINES = {"hi-prince":{"text":"Welcome back, Sheriff Prince!"},"hi-crystal":{"text":"Welcome back, Firefighter Crystal!"},"badge":{"text":"Badge earned! Well done!"},"unlock":{"text":"A new station is open!"},"good":{"text":"Yes! Well done!"},"great":{"text":"Excellent!"},"again":{"text":"Not quite. Try again!"},"hint":{"text":"Here is a little help."},"done-all":{"text":"Hooray! Every badge! You are the chief!"},"s-a":{"text":"Which letter starts the word... ants?","say":"Which letter starts the word... ants? ... ants."},"s-b":{"text":"Which letter starts the word... Ben?","say":"Which letter starts the word... Ben? ... Ben."},"s-c":{"text":"Which letter starts the word... cat?","say":"Which letter starts the word... cat? ... cat."},"s-d":{"text":"Which letter starts the word... doll?","say":"Which letter starts the word... doll? ... doll."},"s-e":{"text":"Which letter starts the word... eggs?","say":"Which letter starts the word... eggs? ... eggs."},"s-f":{"text":"Which letter starts the word... fish?","say":"Which letter starts the word... fish? ... fish."},"s-g":{"text":"Which letter starts the word... girl?","say":"Which letter starts the word... girl? ... girl."},"s-h":{"text":"Which letter starts the word... hat?","say":"Which letter starts the word... hat? ... hat."},"s-i":{"text":"Which letter starts the word... igloo?","say":"Which letter starts the word... igloo? ... igloo."},"s-j":{"text":"Which letter starts the word... jam?","say":"Which letter starts the word... jam? ... jam."},"s-k":{"text":"Which letter starts the word... kites?","say":"Which letter starts the word... kites? ... kites."},"s-l":{"text":"Which letter starts the word... lion?","say":"Which letter starts the word... lion? ... lion."},"s-m":{"text":"Which letter starts the word... mat?","say":"Which letter starts the word... mat? ... mat."},"s-n":{"text":"Which letter starts the word... nest?","say":"Which letter starts the word... nest? ... nest."},"s-o":{"text":"Which letter starts the word... orange?","say":"Which letter starts the word... orange? ... orange."},"s-p":{"text":"Which letter starts the word... Prince?","say":"Which letter starts the word... Prince? ... Prince."},"s-q":{"text":"Which letter starts the word... queen?","say":"Which letter starts the word... queen? ... queen."},"s-r":{"text":"Which letter starts the word... rainbow?","say":"Which letter starts the word... rainbow? ... rainbow."},"s-s":{"text":"Which letter starts the word... sun?","say":"Which letter starts the word... sun? ... sun."},"s-t":{"text":"Which letter starts the word... train?","say":"Which letter starts the word... train? ... train."},"s-u":{"text":"Which letter starts the word... umbrella?","say":"Which letter starts the word... umbrella? ... umbrella."},"s-v":{"text":"Which letter starts the word... van?","say":"Which letter starts the word... van? ... van."},"s-w":{"text":"Which letter starts the word... water?","say":"Which letter starts the word... water? ... water."},"s-x":{"text":"Which letter starts the word... xylophone?","say":"Which letter starts the word... xylophone? ... xylophone."},"s-y":{"text":"Which letter starts the word... yellow?","say":"Which letter starts the word... yellow? ... yellow."},"s-z":{"text":"Which letter starts the word... zebra?","say":"Which letter starts the word... zebra? ... zebra."},"p-a":{"text":"Which picture starts with A?","say":"Which picture starts with A?"},"p-b":{"text":"Which picture starts with B?","say":"Which picture starts with B?"},"p-c":{"text":"Which picture starts with C?","say":"Which picture starts with C?"},"p-d":{"text":"Which picture starts with D?","say":"Which picture starts with D?"},"p-e":{"text":"Which picture starts with E?","say":"Which picture starts with E?"},"p-f":{"text":"Which picture starts with F?","say":"Which picture starts with F?"},"p-g":{"text":"Which picture starts with G?","say":"Which picture starts with G?"},"p-h":{"text":"Which picture starts with H?","say":"Which picture starts with H?"},"p-i":{"text":"Which picture starts with I?","say":"Which picture starts with I?"},"p-j":{"text":"Which picture starts with J?","say":"Which picture starts with J?"},"p-k":{"text":"Which picture starts with K?","say":"Which picture starts with K?"},"p-l":{"text":"Which picture starts with L?","say":"Which picture starts with L?"},"p-m":{"text":"Which picture starts with M?","say":"Which picture starts with M?"},"p-n":{"text":"Which picture starts with N?","say":"Which picture starts with En?"},"p-o":{"text":"Which picture starts with O?","say":"Which picture starts with Oh?"},"p-p":{"text":"Which picture starts with P?","say":"Which picture starts with P?"},"p-q":{"text":"Which picture starts with Q?","say":"Which picture starts with Queue?"},"p-r":{"text":"Which picture starts with R?","say":"Which picture starts with R?"},"p-s":{"text":"Which picture starts with S?","say":"Which picture starts with S?"},"p-t":{"text":"Which picture starts with T?","say":"Which picture starts with T?"},"p-u":{"text":"Which picture starts with U?","say":"Which picture starts with You?"},"p-v":{"text":"Which picture starts with V?","say":"Which picture starts with V?"},"p-w":{"text":"Which picture starts with W?","say":"Which picture starts with W?"},"p-x":{"text":"Which picture starts with X?","say":"Which picture starts with Ex?"},"p-y":{"text":"Which picture starts with Y?","say":"Which picture starts with Wye?"},"p-z":{"text":"Which picture starts with Z?","say":"Which picture starts with Zed?"},"l-a":{"text":"Catch the little A!","say":"Catch the little A!"},"l-b":{"text":"Catch the little B!","say":"Catch the little B!"},"l-c":{"text":"Catch the little C!","say":"Catch the little C!"},"l-d":{"text":"Catch the little D!","say":"Catch the little D!"},"l-e":{"text":"Catch the little E!","say":"Catch the little E!"},"l-f":{"text":"Catch the little F!","say":"Catch the little F!"},"l-g":{"text":"Catch the little G!","say":"Catch the little G!"},"l-h":{"text":"Catch the little H!","say":"Catch the little H!"},"l-i":{"text":"Catch the little I!","say":"Catch the little I!"},"l-j":{"text":"Catch the little J!","say":"Catch the little J!"},"l-k":{"text":"Catch the little K!","say":"Catch the little K!"},"l-l":{"text":"Catch the little L!","say":"Catch the little L!"},"l-m":{"text":"Catch the little M!","say":"Catch the little M!"},"l-n":{"text":"Catch the little N!","say":"Catch the little En!"},"l-o":{"text":"Catch the little O!","say":"Catch the little Oh!"},"l-p":{"text":"Catch the little P!","say":"Catch the little P!"},"l-q":{"text":"Catch the little Q!","say":"Catch the little Queue!"},"l-r":{"text":"Catch the little R!","say":"Catch the little R!"},"l-s":{"text":"Catch the little S!","say":"Catch the little S!"},"l-t":{"text":"Catch the little T!","say":"Catch the little T!"},"l-u":{"text":"Catch the little U!","say":"Catch the little You!"},"l-v":{"text":"Catch the little V!","say":"Catch the little V!"},"l-w":{"text":"Catch the little W!","say":"Catch the little W!"},"l-x":{"text":"Catch the little X!","say":"Catch the little Ex!"},"l-y":{"text":"Catch the little Y!","say":"Catch the little Wye!"},"l-z":{"text":"Catch the little Z!","say":"Catch the little Zed!"},"t-go":{"text":"Trace the letter with your finger!"},"t-good":{"text":"Beautiful writing!"},"t-again":{"text":"Try again, nice and slowly."},"w-cat":{"text":"Let's build the word... cat!","say":"Let's build the word... cat! ... c... a... t... cat!"},"w-hat":{"text":"Let's build the word... hat!","say":"Let's build the word... hat! ... h... a... t... hat!"},"w-mat":{"text":"Let's build the word... mat!","say":"Let's build the word... mat! ... m... a... t... mat!"},"w-sun":{"text":"Let's build the word... sun!","say":"Let's build the word... sun! ... s... u... n... sun!"},"w-van":{"text":"Let's build the word... van!","say":"Let's build the word... van! ... v... a... n... van!"},"w-jam":{"text":"Let's build the word... jam!","say":"Let's build the word... jam! ... j... a... m... jam!"},"w-bed":{"text":"Let's build the word... bed!","say":"Let's build the word... bed! ... b... e... d... bed!"},"w-dog":{"text":"Let's build the word... dog!","say":"Let's build the word... dog! ... d... o... g... dog!"},"w-pig":{"text":"Let's build the word... pig!","say":"Let's build the word... pig! ... p... i... g... pig!"},"w-cup":{"text":"Let's build the word... cup!","say":"Let's build the word... cup! ... c... u... p... cup!"},"w-bus":{"text":"Let's build the word... bus!","say":"Let's build the word... bus! ... b... u... s... bus!"},"w-hen":{"text":"Let's build the word... hen!","say":"Let's build the word... hen! ... h... e... n... hen!"},"w-go":{"text":"Drag the letters into the boxes!"},"n-go":{"text":"How many? Count them, then press the number!"},"d-1":{"text":"The cat sat on the mat."},"d-2":{"text":"Ben has a big red ball."},"d-3":{"text":"The sun is hot today."},"d-4":{"text":"I can see a yellow kite."},"d-5":{"text":"The lion sleeps under the tree."},"d-6":{"text":"Crystal likes pink shoes."},"d-7":{"text":"We go to school on Monday."},"d-8":{"text":"The train goes choo choo."},"d-9":{"text":"My doll has a blue dress."},"d-10":{"text":"Fish swim in the water."},"d-11":{"text":"Is the orange sweet?"},"d-12":{"text":"Prince can read a book."},"d-go":{"text":"Listen, then build the sentence. Remember the capital letter and the full stop!"},"b-cat":{"text":"Spell... cat.","say":"Spell the word... cat. ... cat."},"b-hat":{"text":"Spell... hat.","say":"Spell the word... hat. ... hat."},"b-sun":{"text":"Spell... sun.","say":"Spell the word... sun. ... sun."},"b-van":{"text":"Spell... van.","say":"Spell the word... van. ... van."},"b-jam":{"text":"Spell... jam.","say":"Spell the word... jam. ... jam."},"b-bed":{"text":"Spell... bed.","say":"Spell the word... bed. ... bed."},"b-dog":{"text":"Spell... dog.","say":"Spell the word... dog. ... dog."},"b-pig":{"text":"Spell... pig.","say":"Spell the word... pig. ... pig."},"b-cup":{"text":"Spell... cup.","say":"Spell the word... cup. ... cup."},"b-bus":{"text":"Spell... bus.","say":"Spell the word... bus. ... bus."},"b-fish":{"text":"Spell... fish.","say":"Spell the word... fish. ... fish."},"b-nest":{"text":"Spell... nest.","say":"Spell the word... nest. ... nest."},"b-doll":{"text":"Spell... doll.","say":"Spell the word... doll. ... doll."},"b-lion":{"text":"Spell... lion.","say":"Spell the word... lion. ... lion."},"b-kite":{"text":"Spell... kite.","say":"Spell the word... kite. ... kite."},"b-train":{"text":"Spell... train.","say":"Spell the word... train. ... train."},"b-water":{"text":"Spell... water.","say":"Spell the word... water. ... water."},"b-eggs":{"text":"Spell... eggs.","say":"Spell the word... eggs. ... eggs."},"b-girl":{"text":"Spell... girl.","say":"Spell the word... girl. ... girl."},"b-hand":{"text":"Spell... hand.","say":"Spell the word... hand. ... hand."},"b-orange":{"text":"Spell... orange.","say":"Spell the word... orange. ... orange."},"b-yellow":{"text":"Spell... yellow.","say":"Spell the word... yellow. ... yellow."},"b-rainbow":{"text":"Spell... rainbow.","say":"Spell the word... rainbow. ... rainbow."},"b-umbrella":{"text":"Spell... umbrella.","say":"Spell the word... umbrella. ... umbrella."},"b-zebra":{"text":"Spell... zebra.","say":"Spell the word... zebra. ... zebra."},"b-school":{"text":"Spell... school.","say":"Spell the word... school. ... school."},"b-teacher":{"text":"Spell... teacher.","say":"Spell the word... teacher. ... teacher."},"b-uganda":{"text":"Spell... Uganda.","say":"Spell the word... Uganda. ... Uganda."},"b-kampala":{"text":"Spell... Kampala.","say":"Spell the word... Kampala. ... Kampala."},"b-family":{"text":"Spell... family.","say":"Spell the word... family. ... family."},"b-go":{"text":"Listen to the word, then press the letters in order."},"r-cat":{"text":"Which word rhymes with... cat?"},"r-sun":{"text":"Which word rhymes with... sun?"},"r-dog":{"text":"Which word rhymes with... dog?"},"r-pig":{"text":"Which word rhymes with... pig?"},"r-bed":{"text":"Which word rhymes with... bed?"},"r-cup":{"text":"Which word rhymes with... cup?"},"r-hen":{"text":"Which word rhymes with... hen?"},"r-van":{"text":"Which word rhymes with... van?"},"r-jam":{"text":"Which word rhymes with... jam?"},"r-mat":{"text":"Which word rhymes with... mat?"},"r-bus":{"text":"Which word rhymes with... bus?"},"r-nest":{"text":"Which word rhymes with... nest?"},"m-go":{"text":"A secret message! Use the code to read it."},"st-go":{"text":"Read the story, fill the gaps, then answer the questions."},"z-1":{"text":"Sheriff Prince, come to the lift! The ground floor is zero."},"z-2":{"text":"Now we go down three floors. Zero... minus three... is minus three! Below the ground!"},"z-3":{"text":"Numbers below zero wear a minus sign. Minus three means three floors under the ground."},"z-4":{"text":"Your turn! Press the floor where the lift stops."},"z-ok":{"text":"Yes! Below zero!"},"z-sign":{"text":"Nearly! The answer is below zero, so it needs a minus sign."},"z-no":{"text":"Not that floor. Watch the lift again."},"q-go":{"text":"Quick sums! Press the answer."},"town-prince":{"text":"Welcome to Surprise Town, Sheriff Prince! Where shall we go today?"},"town-crystal":{"text":"Welcome to Surprise Town, Firefighter Crystal! Where shall we go today?"},"to-boxes":{"text":"The Surprise Boxes! Tap a box to open it."},"closed-prince":{"text":"That is Crystal's school. Your school is the Sheriff Academy, Sheriff Prince!"},"closed-crystal":{"text":"That is Prince's school. Your school is the Firefighter School, Firefighter Crystal!"}};
-const CLIPS = new Set(["a","again","b","b-bed","b-bus","b-cat","b-cup","b-dog","b-doll","b-eggs","b-family","b-fish","b-girl","b-go","b-hand","b-hat","b-jam","b-kampala","b-kite","b-lion","b-nest","b-orange","b-pig","b-rainbow","b-school","b-sun","b-teacher","b-train","b-uganda","b-umbrella","b-van","b-water","b-yellow","b-zebra","badge","c","c1","c10","c2","c3","c4","c5","c6","c7","c8","c9","closed-crystal","closed-prince","d","d-1","d-10","d-11","d-12","d-2","d-3","d-4","d-5","d-6","d-7","d-8","d-9","d-go","done-all","e","f","g","good","great","h","hi-crystal","hi-prince","hint","i","j","k","l","l-a","l-b","l-c","l-d","l-e","l-f","l-g","l-h","l-i","l-j","l-k","l-l","l-m","l-n","l-o","l-p","l-q","l-r","l-s","l-t","l-u","l-v","l-w","l-x","l-y","l-z","m","m-go","m1","n","n-go","o","p","p-a","p-b","p-c","p-d","p-e","p-f","p-g","p-h","p-i","p-j","p-k","p-l","p-m","p-n","p-o","p-p","p-q","p-r","p-s","p-t","p-u","p-v","p-w","p-x","p-y","p-z","q","q-go","r","r-bed","r-bus","r-cat","r-cup","r-dog","r-hen","r-jam","r-mat","r-nest","r-pig","r-sun","r-van","s","s-a","s-b","s-c","s-d","s-e","s-f","s-g","s-h","s-i","s-j","s-k","s-l","s-m","s-n","s-o","s-p","s-q","s-r","s-s","s-t","s-u","s-v","s-w","s-x","s-y","s-z","st-go","t","t-again","t-go","t-good","to-boxes","town-crystal","town-prince","u","unlock","v","w","w-bed","w-bus","w-cat","w-cup","w-dog","w-go","w-hat","w-hen","w-jam","w-mat","w-pig","w-sun","w-van","x","y","z","z-1","z-2","z-3","z-4","z-no","z-ok","z-sign","z1"]);
+const LINES = {"hi-prince":{"text":"Welcome back, Sheriff Prince!"},"hi-crystal":{"text":"Welcome back, Firefighter Crystal!"},"badge":{"text":"Badge earned! Well done!"},"unlock":{"text":"A new station is open!"},"good":{"text":"Yes! Well done!"},"great":{"text":"Excellent!"},"again":{"text":"Not quite. Try again!"},"hint":{"text":"Here is a little help."},"done-all":{"text":"Hooray! Every badge! You are the chief!"},"s-a":{"text":"Which letter starts the word... ants?","say":"Which letter starts the word... ants? ... ants."},"s-b":{"text":"Which letter starts the word... Ben?","say":"Which letter starts the word... Ben? ... Ben."},"s-c":{"text":"Which letter starts the word... cat?","say":"Which letter starts the word... cat? ... cat."},"s-d":{"text":"Which letter starts the word... doll?","say":"Which letter starts the word... doll? ... doll."},"s-e":{"text":"Which letter starts the word... eggs?","say":"Which letter starts the word... eggs? ... eggs."},"s-f":{"text":"Which letter starts the word... fish?","say":"Which letter starts the word... fish? ... fish."},"s-g":{"text":"Which letter starts the word... girl?","say":"Which letter starts the word... girl? ... girl."},"s-h":{"text":"Which letter starts the word... hat?","say":"Which letter starts the word... hat? ... hat."},"s-i":{"text":"Which letter starts the word... igloo?","say":"Which letter starts the word... igloo? ... igloo."},"s-j":{"text":"Which letter starts the word... jam?","say":"Which letter starts the word... jam? ... jam."},"s-k":{"text":"Which letter starts the word... kites?","say":"Which letter starts the word... kites? ... kites."},"s-l":{"text":"Which letter starts the word... lion?","say":"Which letter starts the word... lion? ... lion."},"s-m":{"text":"Which letter starts the word... mat?","say":"Which letter starts the word... mat? ... mat."},"s-n":{"text":"Which letter starts the word... nest?","say":"Which letter starts the word... nest? ... nest."},"s-o":{"text":"Which letter starts the word... orange?","say":"Which letter starts the word... orange? ... orange."},"s-p":{"text":"Which letter starts the word... Prince?","say":"Which letter starts the word... Prince? ... Prince."},"s-q":{"text":"Which letter starts the word... queen?","say":"Which letter starts the word... queen? ... queen."},"s-r":{"text":"Which letter starts the word... rainbow?","say":"Which letter starts the word... rainbow? ... rainbow."},"s-s":{"text":"Which letter starts the word... sun?","say":"Which letter starts the word... sun? ... sun."},"s-t":{"text":"Which letter starts the word... train?","say":"Which letter starts the word... train? ... train."},"s-u":{"text":"Which letter starts the word... umbrella?","say":"Which letter starts the word... umbrella? ... umbrella."},"s-v":{"text":"Which letter starts the word... van?","say":"Which letter starts the word... van? ... van."},"s-w":{"text":"Which letter starts the word... water?","say":"Which letter starts the word... water? ... water."},"s-x":{"text":"Which letter starts the word... xylophone?","say":"Which letter starts the word... xylophone? ... xylophone."},"s-y":{"text":"Which letter starts the word... yellow?","say":"Which letter starts the word... yellow? ... yellow."},"s-z":{"text":"Which letter starts the word... zebra?","say":"Which letter starts the word... zebra? ... zebra."},"p-a":{"text":"Which picture starts with A?","say":"Which picture starts with A?"},"p-b":{"text":"Which picture starts with B?","say":"Which picture starts with B?"},"p-c":{"text":"Which picture starts with C?","say":"Which picture starts with C?"},"p-d":{"text":"Which picture starts with D?","say":"Which picture starts with D?"},"p-e":{"text":"Which picture starts with E?","say":"Which picture starts with E?"},"p-f":{"text":"Which picture starts with F?","say":"Which picture starts with F?"},"p-g":{"text":"Which picture starts with G?","say":"Which picture starts with G?"},"p-h":{"text":"Which picture starts with H?","say":"Which picture starts with H?"},"p-i":{"text":"Which picture starts with I?","say":"Which picture starts with I?"},"p-j":{"text":"Which picture starts with J?","say":"Which picture starts with J?"},"p-k":{"text":"Which picture starts with K?","say":"Which picture starts with K?"},"p-l":{"text":"Which picture starts with L?","say":"Which picture starts with L?"},"p-m":{"text":"Which picture starts with M?","say":"Which picture starts with M?"},"p-n":{"text":"Which picture starts with N?","say":"Which picture starts with En?"},"p-o":{"text":"Which picture starts with O?","say":"Which picture starts with Oh?"},"p-p":{"text":"Which picture starts with P?","say":"Which picture starts with P?"},"p-q":{"text":"Which picture starts with Q?","say":"Which picture starts with Queue?"},"p-r":{"text":"Which picture starts with R?","say":"Which picture starts with R?"},"p-s":{"text":"Which picture starts with S?","say":"Which picture starts with S?"},"p-t":{"text":"Which picture starts with T?","say":"Which picture starts with T?"},"p-u":{"text":"Which picture starts with U?","say":"Which picture starts with You?"},"p-v":{"text":"Which picture starts with V?","say":"Which picture starts with V?"},"p-w":{"text":"Which picture starts with W?","say":"Which picture starts with W?"},"p-x":{"text":"Which picture starts with X?","say":"Which picture starts with Ex?"},"p-y":{"text":"Which picture starts with Y?","say":"Which picture starts with Wye?"},"p-z":{"text":"Which picture starts with Z?","say":"Which picture starts with Zed?"},"l-a":{"text":"Catch the little A!","say":"Catch the little A!"},"l-b":{"text":"Catch the little B!","say":"Catch the little B!"},"l-c":{"text":"Catch the little C!","say":"Catch the little C!"},"l-d":{"text":"Catch the little D!","say":"Catch the little D!"},"l-e":{"text":"Catch the little E!","say":"Catch the little E!"},"l-f":{"text":"Catch the little F!","say":"Catch the little F!"},"l-g":{"text":"Catch the little G!","say":"Catch the little G!"},"l-h":{"text":"Catch the little H!","say":"Catch the little H!"},"l-i":{"text":"Catch the little I!","say":"Catch the little I!"},"l-j":{"text":"Catch the little J!","say":"Catch the little J!"},"l-k":{"text":"Catch the little K!","say":"Catch the little K!"},"l-l":{"text":"Catch the little L!","say":"Catch the little L!"},"l-m":{"text":"Catch the little M!","say":"Catch the little M!"},"l-n":{"text":"Catch the little N!","say":"Catch the little En!"},"l-o":{"text":"Catch the little O!","say":"Catch the little Oh!"},"l-p":{"text":"Catch the little P!","say":"Catch the little P!"},"l-q":{"text":"Catch the little Q!","say":"Catch the little Queue!"},"l-r":{"text":"Catch the little R!","say":"Catch the little R!"},"l-s":{"text":"Catch the little S!","say":"Catch the little S!"},"l-t":{"text":"Catch the little T!","say":"Catch the little T!"},"l-u":{"text":"Catch the little U!","say":"Catch the little You!"},"l-v":{"text":"Catch the little V!","say":"Catch the little V!"},"l-w":{"text":"Catch the little W!","say":"Catch the little W!"},"l-x":{"text":"Catch the little X!","say":"Catch the little Ex!"},"l-y":{"text":"Catch the little Y!","say":"Catch the little Wye!"},"l-z":{"text":"Catch the little Z!","say":"Catch the little Zed!"},"t-go":{"text":"Trace the letter with your finger!"},"t-good":{"text":"Beautiful writing!"},"t-again":{"text":"Try again, nice and slowly."},"w-cat":{"text":"Let's build the word... cat!","say":"Let's build the word... cat! ... c... a... t... cat!"},"w-hat":{"text":"Let's build the word... hat!","say":"Let's build the word... hat! ... h... a... t... hat!"},"w-mat":{"text":"Let's build the word... mat!","say":"Let's build the word... mat! ... m... a... t... mat!"},"w-sun":{"text":"Let's build the word... sun!","say":"Let's build the word... sun! ... s... u... n... sun!"},"w-van":{"text":"Let's build the word... van!","say":"Let's build the word... van! ... v... a... n... van!"},"w-jam":{"text":"Let's build the word... jam!","say":"Let's build the word... jam! ... j... a... m... jam!"},"w-bed":{"text":"Let's build the word... bed!","say":"Let's build the word... bed! ... b... e... d... bed!"},"w-dog":{"text":"Let's build the word... dog!","say":"Let's build the word... dog! ... d... o... g... dog!"},"w-pig":{"text":"Let's build the word... pig!","say":"Let's build the word... pig! ... p... i... g... pig!"},"w-cup":{"text":"Let's build the word... cup!","say":"Let's build the word... cup! ... c... u... p... cup!"},"w-bus":{"text":"Let's build the word... bus!","say":"Let's build the word... bus! ... b... u... s... bus!"},"w-hen":{"text":"Let's build the word... hen!","say":"Let's build the word... hen! ... h... e... n... hen!"},"w-go":{"text":"Drag the letters into the boxes!"},"n-go":{"text":"How many? Count them, then press the number!"},"d-1":{"text":"The cat sat on the mat."},"d-2":{"text":"Ben has a big red ball."},"d-3":{"text":"The sun is hot today."},"d-4":{"text":"I can see a yellow kite."},"d-5":{"text":"The lion sleeps under the tree."},"d-6":{"text":"Crystal likes pink shoes."},"d-7":{"text":"We go to school on Monday."},"d-8":{"text":"The train goes choo choo."},"d-9":{"text":"My doll has a blue dress."},"d-10":{"text":"Fish swim in the water."},"d-11":{"text":"Is the orange sweet?"},"d-12":{"text":"Prince can read a book."},"d-go":{"text":"Listen, then build the sentence. Remember the capital letter and the full stop!"},"b-cat":{"text":"Spell... cat.","say":"Spell the word... cat. ... cat."},"b-hat":{"text":"Spell... hat.","say":"Spell the word... hat. ... hat."},"b-sun":{"text":"Spell... sun.","say":"Spell the word... sun. ... sun."},"b-van":{"text":"Spell... van.","say":"Spell the word... van. ... van."},"b-jam":{"text":"Spell... jam.","say":"Spell the word... jam. ... jam."},"b-bed":{"text":"Spell... bed.","say":"Spell the word... bed. ... bed."},"b-dog":{"text":"Spell... dog.","say":"Spell the word... dog. ... dog."},"b-pig":{"text":"Spell... pig.","say":"Spell the word... pig. ... pig."},"b-cup":{"text":"Spell... cup.","say":"Spell the word... cup. ... cup."},"b-bus":{"text":"Spell... bus.","say":"Spell the word... bus. ... bus."},"b-fish":{"text":"Spell... fish.","say":"Spell the word... fish. ... fish."},"b-nest":{"text":"Spell... nest.","say":"Spell the word... nest. ... nest."},"b-doll":{"text":"Spell... doll.","say":"Spell the word... doll. ... doll."},"b-lion":{"text":"Spell... lion.","say":"Spell the word... lion. ... lion."},"b-kite":{"text":"Spell... kite.","say":"Spell the word... kite. ... kite."},"b-train":{"text":"Spell... train.","say":"Spell the word... train. ... train."},"b-water":{"text":"Spell... water.","say":"Spell the word... water. ... water."},"b-eggs":{"text":"Spell... eggs.","say":"Spell the word... eggs. ... eggs."},"b-girl":{"text":"Spell... girl.","say":"Spell the word... girl. ... girl."},"b-hand":{"text":"Spell... hand.","say":"Spell the word... hand. ... hand."},"b-orange":{"text":"Spell... orange.","say":"Spell the word... orange. ... orange."},"b-yellow":{"text":"Spell... yellow.","say":"Spell the word... yellow. ... yellow."},"b-rainbow":{"text":"Spell... rainbow.","say":"Spell the word... rainbow. ... rainbow."},"b-umbrella":{"text":"Spell... umbrella.","say":"Spell the word... umbrella. ... umbrella."},"b-zebra":{"text":"Spell... zebra.","say":"Spell the word... zebra. ... zebra."},"b-school":{"text":"Spell... school.","say":"Spell the word... school. ... school."},"b-teacher":{"text":"Spell... teacher.","say":"Spell the word... teacher. ... teacher."},"b-uganda":{"text":"Spell... Uganda.","say":"Spell the word... Uganda. ... Uganda."},"b-kampala":{"text":"Spell... Kampala.","say":"Spell the word... Kampala. ... Kampala."},"b-family":{"text":"Spell... family.","say":"Spell the word... family. ... family."},"b-go":{"text":"Listen to the word, then press the letters in order."},"r-cat":{"text":"Which word rhymes with... cat?"},"r-sun":{"text":"Which word rhymes with... sun?"},"r-dog":{"text":"Which word rhymes with... dog?"},"r-pig":{"text":"Which word rhymes with... pig?"},"r-bed":{"text":"Which word rhymes with... bed?"},"r-cup":{"text":"Which word rhymes with... cup?"},"r-hen":{"text":"Which word rhymes with... hen?"},"r-van":{"text":"Which word rhymes with... van?"},"r-jam":{"text":"Which word rhymes with... jam?"},"r-mat":{"text":"Which word rhymes with... mat?"},"r-bus":{"text":"Which word rhymes with... bus?"},"r-nest":{"text":"Which word rhymes with... nest?"},"m-go":{"text":"A secret message! Use the code to read it."},"st-go":{"text":"Read the story, fill the gaps, then answer the questions."},"z-1":{"text":"Sheriff Prince, come to the stick! The ground is zero. Over the ground, the numbers go up. Under the ground, the numbers go down."},"z-2":{"text":"Let's dig three cups of soil!"},"z-2b":{"text":"The bottom of the hole is three under the ground. Zero, take away three, is minus three!"},"z-3":{"text":"Numbers under the ground have a sheriff name: minus. Minus three means three under the ground."},"z-4":{"text":"The rule! Say it with me: Which side first? Then how many!"},"z-5":{"text":"Taking away is climbing down the stick. Adding is climbing up. Your turn, Sheriff!"},"z-side":{"text":"Which side first? Over the ground, the ground, or under the ground?"},"z-many":{"text":"Then how many?"},"z-ok":{"text":"Yes! Under the ground, so minus!"},"z-over":{"text":"Yes! Over the ground, so no minus!"},"z-zero":{"text":"Yes! Zero, right on the ground!"},"z-sign":{"text":"Nearly! Not that side. Watch the climb."},"z-no":{"text":"Not that many. Watch the climb."},"zero":{"text":"Zero!","say":"Zero! ... Zero!"},"mn1":{"text":"Minus one!"},"mn2":{"text":"Minus two!"},"mn3":{"text":"Minus three!"},"mn4":{"text":"Minus four!"},"mn5":{"text":"Minus five!"},"q-go":{"text":"Quick sums! Press the answer."},"town-prince":{"text":"Welcome to Surprise Town, Sheriff Prince! Where shall we go today?"},"town-crystal":{"text":"Welcome to Surprise Town, Firefighter Crystal! Where shall we go today?"},"to-boxes":{"text":"The Surprise Boxes! Tap a box to open it."},"closed-prince":{"text":"That is Crystal's school. Your school is the Sheriff Academy, Sheriff Prince!"},"closed-crystal":{"text":"That is Prince's school. Your school is the Firefighter School, Firefighter Crystal!"}};
+const CLIPS = new Set(["a","again","b","b-bed","b-bus","b-cat","b-cup","b-dog","b-doll","b-eggs","b-family","b-fish","b-girl","b-go","b-hand","b-hat","b-jam","b-kampala","b-kite","b-lion","b-nest","b-orange","b-pig","b-rainbow","b-school","b-sun","b-teacher","b-train","b-uganda","b-umbrella","b-van","b-water","b-yellow","b-zebra","badge","c","c1","c10","c2","c3","c4","c5","c6","c7","c8","c9","closed-crystal","closed-prince","d","d-1","d-10","d-11","d-12","d-2","d-3","d-4","d-5","d-6","d-7","d-8","d-9","d-go","done-all","e","f","g","good","great","h","hi-crystal","hi-prince","hint","i","j","k","l","l-a","l-b","l-c","l-d","l-e","l-f","l-g","l-h","l-i","l-j","l-k","l-l","l-m","l-n","l-o","l-p","l-q","l-r","l-s","l-t","l-u","l-v","l-w","l-x","l-y","l-z","m","m-go","m1","mn1","mn2","mn3","mn4","mn5","n","n-go","o","p","p-a","p-b","p-c","p-d","p-e","p-f","p-g","p-h","p-i","p-j","p-k","p-l","p-m","p-n","p-o","p-p","p-q","p-r","p-s","p-t","p-u","p-v","p-w","p-x","p-y","p-z","q","q-go","r","r-bed","r-bus","r-cat","r-cup","r-dog","r-hen","r-jam","r-mat","r-nest","r-pig","r-sun","r-van","s","s-a","s-b","s-c","s-d","s-e","s-f","s-g","s-h","s-i","s-j","s-k","s-l","s-m","s-n","s-o","s-p","s-q","s-r","s-s","s-t","s-u","s-v","s-w","s-x","s-y","s-z","st-go","t","t-again","t-go","t-good","to-boxes","town-crystal","town-prince","u","unlock","v","w","w-bed","w-bus","w-cat","w-cup","w-dog","w-go","w-hat","w-hen","w-jam","w-mat","w-pig","w-sun","w-van","x","y","z","z-1","z-2","z-2b","z-3","z-4","z-5","z-many","z-no","z-ok","z-over","z-side","z-sign","z-zero","z1","zero"]);
 (() => {
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -1252,7 +1258,7 @@ const sfx = {
   nope: () => { tone(260, 200, 0.18, 'square', 0.08); tone(220, 170, 0.22, 'square', 0.08, 0.2); },
   star: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.25, 'triangle', 0.14, i * 0.09)),
   fanfare: () => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, f, 0.3, 'triangle', 0.16, i * 0.14)),
-  lift: () => tone(180, 140, 0.9, 'sine', 0.08),
+  step: () => tone(420, 300, 0.09, 'triangle', 0.1),
   door: () => { tone(330, 440, 0.12, 'triangle', 0.12); tone(440, 660, 0.14, 'triangle', 0.12, 0.12); },
 };
 
@@ -1787,71 +1793,143 @@ STN.story = {
   },
 };
 
-/* Number Chase: sums, take-aways, then Below Zero with the lift */
+/* Number Chase: sums, take-aways, then Below Zero on the hill-and-hole stick (the picture from the film The Hill and the Hole):
+   zero is the ground, a hill goes over it, a hole goes under it; the answer is given in two steps, "which side first, then how many",
+   so there is no minus key to forget; the short lesson plays again at the start of every visit; every climb is counted aloud through zero. */
+const MK = 48, GY = 300, SX = 232; // mark spacing, ground line, stick x (scene units)
+const countId = (n) => (n > 0 ? `c${n}` : n === 0 ? 'zero' : `mn${-n}`);
+const fmt = (n) => String(n).replace('-', '−');
 STN.numbers = {
-  begin() { this.stage = 0; this.taught = stOf(who, 'numbers').taught || false; say('q-go', () => this.round()); },
+  begin() { this.taughtNow = false; this.askedSide = false; this.askedMany = false; say('q-go', () => this.round()); },
   round() {
     S.done = false;
-    // rounds 0-2 add, 3-5 take away (never below zero), 6-9 below zero
+    // rounds 0-1 add, 2-3 take away (never under the ground), 4-9 Below Zero (the lesson first, every visit)
     const r = S.i; let a, b, op, ans;
-    if (r < 3) { a = 1 + Math.floor(Math.random() * 9); b = 1 + Math.floor(Math.random() * (10 - a)); op = '+'; ans = a + b; }
-    else if (r < 6) { a = 2 + Math.floor(Math.random() * 9); b = 1 + Math.floor(Math.random() * a); op = '−'; ans = a - b; }
+    if (r < 2) { a = 1 + Math.floor(Math.random() * 9); b = 1 + Math.floor(Math.random() * (10 - a)); op = '+'; ans = a + b; }
+    else if (r < 4) { a = 2 + Math.floor(Math.random() * 9); b = 1 + Math.floor(Math.random() * a); op = '−'; ans = a - b; }
     else {
-      if (!this.taught) { this.taught = true; stOf(who, 'numbers').taught = true; save(); return this.teach(); }
-      a = Math.floor(Math.random() * 4); b = a + 1 + Math.floor(Math.random() * (5 - a)); op = '−'; ans = a - b;
-      if (Math.random() < 0.25) { b = Math.floor(Math.random() * a); ans = a - b; } // sometimes NOT below zero, so the sign is a real decision
+      if (!this.taughtNow) { this.taughtNow = true; return this.teach(); }
+      op = '−'; a = Math.floor(Math.random() * 4); b = a + 1 + Math.floor(Math.random() * (5 - a)); // under the ground: minus one to minus five
+      const roll = Math.random();
+      if (roll < 0.2 && a > 1) b = 1 + Math.floor(Math.random() * (a - 1)); // sometimes still over the ground, so the side is a real decision
+      else if (roll < 0.32 && a > 0) b = a; // sometimes exactly the ground
+      ans = a - b;
     }
-    this.ask(a, op, b, ans, r >= 6);
+    this.ask(a, op, b, ans, r >= 4);
   },
-  liftHTML() {
-    const floors = []; for (let f = 5; f >= -5; f--) floors.push(f);
-    return `<div class="lift-wrap"><div class="building" id="building">${floors.map((f) => `<div class="floor ${f === 0 ? 'ground' : f < 0 ? 'below' : ''}" data-f="${f}"><span>${f === 0 ? 'ground 0' : f > 0 ? 'floor ' + f : 'basement ' + f}</span></div>`).reverse().join('')}<div class="lift" id="lift"></div></div><div class="lift-side" id="lift-side"></div></div>`;
+  sceneHTML() {
+    let s = `<rect x="0" y="0" width="320" height="${GY}" fill="#dff1ff"/><rect x="0" y="${GY}" width="320" height="300" fill="#b9814f"/>`;
+    s += `<rect x="0" y="${GY - 5}" width="320" height="9" fill="#5cb85c"/><path id="hill" d="" fill="#8fd06b" stroke="#5a9a3a" stroke-width="3"/><rect id="hole" x="40" y="${GY - 5}" width="110" height="0" fill="#5a3a1e"/>`;
+    s += `<rect x="${SX - 7}" y="28" width="14" height="556" rx="5" fill="#d9b27c" stroke="#7a5a32" stroke-width="3"/>`;
+    for (let n = -5; n <= 5; n++) {
+      const y = GY - n * MK, lab = n === 0 ? '0 ground' : n < 0 ? `−${-n}` : `${n}`;
+      s += `<rect x="${SX - 7}" y="${y - 2}" width="14" height="4" fill="#7a5a32"/>`;
+      s += `<rect class="mk ${n === 0 ? 'ground' : n < 0 ? 'below' : 'over'}" data-n="${n}" x="${SX - 88}" y="${y - 17}" width="74" height="34" rx="9"/>`;
+      s += `<text class="lab ${n === 0 ? 'ground' : ''}" x="${SX - 51}" y="${y + 8}" text-anchor="middle">${lab}</text>`;
+    }
+    s += `<g id="climber"></g>`;
+    return `<div class="dig-wrap"><svg class="scene" id="scene" viewBox="0 0 320 600" xmlns="http://www.w3.org/2000/svg">${s}</svg><div class="dig-side" id="dig-side"></div></div>`;
   },
-  moveLift(f, instant) {
-    const b = $('building'), lift = $('lift'); if (!b || !lift) return;
-    const idx = 5 - f, floorH = '((100% - 12px) / 11)';
-    if (instant) lift.style.transition = 'none';
-    lift.style.height = `calc(${floorH} * 1.7)`;
-    lift.style.top = `calc(6px + ${idx} * ${floorH} - ${floorH} * 0.7)`;
-    if (instant) { void lift.offsetHeight; lift.style.transition = ''; }
-    b.querySelectorAll('.floor').forEach((x) => x.classList.toggle('stop', +x.dataset.f === f));
+  // Prince stands next to the stick with his feet on mark n
+  mount(n) {
+    const g = $('climber'); g.innerHTML = '';
+    liftAvatar.setAttribute('x', SX + 12); liftAvatar.setAttribute('y', GY - 118); liftAvatar.setAttribute('width', 66); liftAvatar.setAttribute('height', 118);
+    g.appendChild(liftAvatar);
+    g.style.transition = 'none'; this.setPos(n); void getComputedStyle(g).transform; g.style.transition = '';
+  },
+  setPos(n) {
+    const g = $('climber'); if (!g) return;
+    g.style.transform = `translate(0, ${-n * MK}px)`;
+    $('hole').setAttribute('height', n < 0 ? -n * MK + 5 : 0);
+    const h = n > 0 ? n * MK : 0; $('hill').setAttribute('d', h ? `M34,${GY - 4} Q95,${GY - 2 * h - 4} 156,${GY - 4} Z` : '');
+    document.querySelectorAll('#scene .mk').forEach((m) => m.classList.toggle('stop', +m.dataset.n === n));
+  },
+  // one mark at a time, each mark said aloud: "two, one, zero, minus one, minus two"
+  climb(from, to, onend) {
+    if (from === to) { onend && onend(); return; }
+    const dir = to > from ? 1 : -1; let n = from;
+    const step = () => { if (!S) return; if (n === to) { onend && onend(); return; } n += dir; sfx.step(); this.setPos(n); say(countId(n), () => setTimeout(step, 100)); };
+    step();
   },
   teach() {
-    play(prompt('The lift. Ground floor is zero.', true) + this.liftHTML());
-    $('lift').appendChild(liftAvatar); this.moveLift(0, true);
-    const side = $('lift-side'); side.innerHTML = `<div class="sum">0 − 3 = <span class="ans" id="t-ans">?</span></div>`;
-    say('z-1', () => say('z-2', () => {
-      sfx.lift(); this.moveLift(-3); setTimeout(() => { $('t-ans').textContent = '−3'; }, 900);
-      setTimeout(() => say('z-3', () => say('z-4', () => this.round())), 1200);
-    }));
+    play(prompt('The ground is zero.', true) + this.sceneHTML());
+    this.mount(0);
+    $('dig-side').innerHTML = `<div class="sum">0 − 3 = <span class="ans" id="t-ans">?</span></div><div class="rule" id="rule">Which side first? Then how many!</div>`;
+    const pulse = (sel, on) => document.querySelectorAll(sel).forEach((m) => m.classList.toggle('pulse', on));
+    const dig = (n, cb) => { sfx.step(); this.setPos(-n); say(`mn${n}`, cb); };
+    say('z-1', () => {
+      pulse('.mk.below', false);
+      say('z-2', () => dig(1, () => dig(2, () => dig(3, () => say('z-2b', () => {
+        $('t-ans').textContent = '−3';
+        say('z-3', () => { pulse('#rule', true); say('z-4', () => { pulse('#rule', false); say('z-5', () => this.round()); }); });
+      })))));
+    });
+    pulse('.mk.over', true); setTimeout(() => { pulse('.mk.over', false); pulse('.mk.below', true); }, 4200); setTimeout(() => pulse('.mk.below', false), 7500);
     lastSaid = 'z-1';
   },
-  ask(a, op, b, ans, belowZero) {
-    play(prompt(belowZero ? 'Where does the lift stop?' : 'Press the answer.', false) + (belowZero ? this.liftHTML() : '') + `<div class="sum" id="sum">${a} ${op} ${b} = <span class="ans" id="ans">?</span></div><div class="numpad" id="pad"></div>`);
-    if (belowZero) { $('lift').appendChild(liftAvatar); this.moveLift(a, true); $('lift-side').appendChild($('sum')); $('lift-side').appendChild($('pad')); }
-    lastSaid = 'q-go';
-    let typed = '';
-    const keys = [...Array.from({ length: 10 }, (_, k) => k), '−', 'C', 'OK'];
-    $('pad').innerHTML = keys.map((k) => `<button class="tile ${k === '−' ? 'minus' : k === 'OK' ? 'ok' : ''}" data-k="${k}">${k}</button>`).join('');
-    document.querySelectorAll('#pad .tile').forEach((t) => t.addEventListener('click', () => {
-      if (S.done) return; const k = t.dataset.k; sfx.tap();
-      if (k === 'C') typed = ''; else if (k === '−') typed = typed.startsWith('−') ? typed.slice(1) : '−' + typed; else if (k !== 'OK' && typed.replace('−', '').length < 2) typed += k;
-      $('ans').textContent = typed || '?';
-      if (k !== 'OK') return;
-      const val = typed === '' || typed === '−' ? NaN : Number(typed.replace('−', '-'));
-      if (val === ans) {
-        S.done = true; mark(S.tries === 0); sfx.hit(); cheer(); $('sum').classList.add('hit');
-        if (belowZero) { sfx.lift(); this.moveLift(ans); say(ans < 0 ? 'z-ok' : 'good', () => nextRound(400)); } else { say('good', () => nextRound(300)); }
-      } else {
-        S.tries++; sfx.nope(); $('sum').classList.add('miss'); setTimeout(() => $('sum').classList.remove('miss'), 600);
-        const signOnly = Math.abs(val) === Math.abs(ans) && val !== ans;
-        if (signOnly) { stOf(who, 'numbers').signErrors++; save(); say('z-sign'); }
-        else if (belowZero) { sfx.lift(); this.moveLift(ans); say('z-no'); setTimeout(() => { if (!S.done) this.moveLift(a); }, 2500); }
-        else say('again');
-        typed = ''; $('ans').textContent = '?';
-        if (S.tries >= 3) { S.done = true; mark(false); $('ans').textContent = String(ans).replace('-', '−'); if (belowZero) this.moveLift(ans); setTimeout(() => nextRound(300), 1800); }
-      }
-    }));
+  ask(a, op, b, ans, below) {
+    const sumHTML = `<div class="sum" id="sum">${a} ${op} ${b} = <span class="ans" id="ans">?</span></div>`;
+    if (!below) {
+      play(prompt('Press the answer.', false) + sumHTML + `<div class="numpad" id="pad"></div>`);
+      lastSaid = 'q-go';
+      let typed = '';
+      const keys = [...Array.from({ length: 10 }, (_, k) => k), 'C', 'OK'];
+      $('pad').innerHTML = keys.map((k) => `<button class="tile ${k === 'OK' ? 'ok' : ''}" data-k="${k}">${k}</button>`).join('');
+      document.querySelectorAll('#pad .tile').forEach((t) => t.addEventListener('click', () => {
+        if (S.done) return; const k = t.dataset.k; sfx.tap();
+        if (k === 'C') typed = ''; else if (k !== 'OK' && typed.length < 2) typed += k;
+        $('ans').textContent = typed || '?';
+        if (k !== 'OK') return;
+        const val = typed === '' ? NaN : Number(typed);
+        if (val === ans) { S.done = true; mark(S.tries === 0); sfx.hit(); cheer(); $('sum').classList.add('hit'); say('good', () => nextRound(300)); }
+        else {
+          S.tries++; sfx.nope(); $('sum').classList.add('miss'); setTimeout(() => $('sum').classList.remove('miss'), 600); say('again');
+          typed = ''; $('ans').textContent = '?';
+          if (S.tries >= 3) { S.done = true; mark(false); $('ans').textContent = String(ans); setTimeout(() => nextRound(300), 1800); }
+        }
+      }));
+      return;
+    }
+    // Below Zero: Prince starts on the first number; taking away is climbing down. Step 1 which side, step 2 how many.
+    play(prompt('Which side first?', false) + this.sceneHTML());
+    this.mount(a);
+    $('dig-side').innerHTML = sumHTML + `<div class="sidepick" id="pick"></div><div class="rule">Which side first? Then how many!</div>`;
+    lastSaid = 'z-side';
+    const self = this, want = ans > 0 ? 'over' : ans < 0 ? 'under' : 'ground', ask = document.querySelector('#play .prompt');
+    const glowRight = () => document.querySelectorAll('#pick .tile[data-right="1"]').forEach((t) => t.classList.add('hint'));
+    const reveal = () => { S.done = true; mark(false); $('ans').textContent = fmt(ans); self.climb(a, ans, () => nextRound(600)); };
+    const right = () => {
+      S.done = true; mark(S.tries === 0); sfx.hit(); cheer(); $('ans').textContent = fmt(ans); $('sum').classList.add('hit');
+      self.climb(a, ans, () => say(ans < 0 ? 'z-ok' : ans > 0 ? 'z-over' : 'z-zero', () => nextRound(400)));
+    };
+    const askMany = () => {
+      ask.textContent = 'Then how many?';
+      $('pick').innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<button class="tile num" data-right="${n === Math.abs(ans) ? 1 : 0}" data-k="${n}">${n}</button>`).join('');
+      if (!self.askedMany) { self.askedMany = true; say('z-many'); }
+      if (S.hint || S.tries >= 2) glowRight();
+      document.querySelectorAll('#pick .tile').forEach((t) => t.addEventListener('click', () => {
+        if (S.done) return; sfx.tap();
+        if (+t.dataset.k === Math.abs(ans)) { t.classList.add('hit'); right(); return; }
+        S.tries++; t.classList.add('miss'); sfx.nope();
+        if (S.tries >= 3) { reveal(); return; }
+        say('z-no', () => self.climb(a, ans, () => { self.mount(a); askMany(); }));
+      }));
+    };
+    const askSide = () => {
+      ask.textContent = 'Which side first?'; $('ans').textContent = '?';
+      $('pick').innerHTML = [['over', '⬆', 'Over the ground'], ['ground', '0', 'The ground'], ['under', '⬇', 'Under the ground']]
+        .map(([k, ic, t]) => `<button class="tile" data-right="${k === want ? 1 : 0}" data-k="${k}">${ic}<small>${t}</small></button>`).join('');
+      if (!self.askedSide) { self.askedSide = true; say('z-side'); }
+      if (S.hint || S.tries >= 2) glowRight();
+      document.querySelectorAll('#pick .tile').forEach((t) => t.addEventListener('click', () => {
+        if (S.done) return; sfx.tap();
+        if (t.dataset.k === want) { t.classList.add('hit'); if (want === 'ground') right(); else { $('ans').textContent = want === 'under' ? '−?' : '?'; askMany(); } return; }
+        S.tries++; stOf(who, 'numbers').signErrors++; save(); t.classList.add('miss'); sfx.nope();
+        if (S.tries >= 3) { reveal(); return; }
+        say('z-sign', () => self.climb(a, ans, () => { self.mount(a); askSide(); }));
+      }));
+    };
+    askSide();
   },
 };
 
@@ -1863,7 +1941,7 @@ $('to-parent').addEventListener('click', () => {
     h += `<table><tr><th>Station</th><th>Badge</th><th>Best</th><th>Plays</th><th>Last five</th></tr>`;
     for (const s of STATIONS[w]) { const st = stOf(w, s.id); const last = data[w].log.filter((l) => l.st === s.id).slice(-5).map((l) => `${l.hits}/${l.total}`).join(', '); h += `<tr><td>${s.nm}</td><td>${st.badge ? '🏅' : ''}</td><td>${st.plays ? st.best + '/' + ROUNDS[s.id] : ''}</td><td>${st.plays || ''}</td><td>${last}</td></tr>`; }
     h += '</table>';
-    if (w === 'prince') h += `<p>Below Zero: ${stOf('prince', 'numbers').signErrors} answer(s) with the right number but the wrong sign so far.</p>`;
+    if (w === 'prince') h += `<p>Below Zero: ${stOf('prince', 'numbers').signErrors} answer(s) on the wrong side of the ground (the sign) so far.</p>`;
   }
   wrap.innerHTML = h; show('parent');
 });
@@ -1875,7 +1953,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) naviga
 
 /* demo states for screenshots (no sound):
    #demo=town-prince  #demo=boxes-crystal  #demo=surprise-prince-A  #demo=album-crystal  #demo=find-crystal  #demo=party-prince
-   #demo=map-prince  #demo=st-sound-crystal  #demo=st-numbers-prince-7 (round 7 = below zero)  #demo=teach */
+   #demo=map-prince  #demo=st-sound-crystal  #demo=st-numbers-prince-5 (round 5 = below zero)  #demo=teach  #demo=many  #demo=climb */
 const demo = (location.hash.match(/demo=([a-z]+)(?:-([a-z]+))?(?:-([A-Za-z]+))?(?:-(\d+))?/) || []);
 demoMode = !!demo[1];
 refreshStart();
@@ -1887,8 +1965,9 @@ if (d1 === 'album') { who = d2; 'ABCDEGKLNQRSTVZ'.split('').forEach((l) => { dat
 if (d1 === 'find') { who = d2; bxStart(); bxMode = 'find'; $('bx-mode').textContent = '📦 Open any box'; bxTarget = LETTERS[1]; $('bubble-letter').textContent = 'B'; $('bubble-letter').style.color = colorOf(1); $('bubble').classList.remove('hidden'); live[who].classList.add('think'); document.querySelector('.box[data-l="B"]').classList.add('hint'); }
 if (d1 === 'party') { who = d2; bxStart(); party(); }
 if (d1 === 'map') openMap(d2);
-if (d1 === 'st') { who = d3; openMap(who); const s = STATIONS[who].find((x) => x.id === d2); startStation(s); if (d4) { S.i = +d4; if (s.id === 'numbers') STN.numbers.taught = true; STN[s.id].round(); } }
-if (d1 === 'teach') { who = 'prince'; openMap(who); startStation(STATIONS.prince[5]); hush(); S.i = 6; STN.numbers.teach(); }
+if (d1 === 'st') { who = d3; openMap(who); const s = STATIONS[who].find((x) => x.id === d2); startStation(s); if (d4) { S.i = +d4; if (s.id === 'numbers') STN.numbers.taughtNow = true; STN[s.id].round(); } }
+if (d1 === 'teach') { who = 'prince'; openMap(who); startStation(STATIONS.prince[5]); hush(); S.i = 4; STN.numbers.teach(); hush(); STN.numbers.setPos(-3); $('t-ans').textContent = '−3'; }
+if (d1 === 'many' || d1 === 'climb') { who = 'prince'; openMap(who); startStation(STATIONS.prince[5]); hush(); S.i = 5; STN.numbers.taughtNow = true; STN.numbers.ask(3, '−', 5, -2, true); document.querySelector('#pick .tile[data-k="under"]').click(); if (d1 === 'climb') { STN.numbers.setPos(-2); document.querySelector('#play .prompt').textContent = 'Minus two!'; } }
 })();
 </script>
 </body>
