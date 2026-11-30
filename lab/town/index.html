@@ -1727,7 +1727,7 @@ STN.trace = {
 
 /* Word Builder: tap letters into three boxes. Level 2: four-letter words. Level 3: five- and six-letter words */
 const CVC_WORDS = ['cat', 'hat', 'mat', 'sun', 'van', 'jam', 'bed', 'dog', 'pig', 'cup', 'bus', 'hen'];
-const BUILD_WORDS = [CVC_WORDS, ['fish', 'nest', 'doll', 'lion', 'kite', 'eggs', 'girl'], ['train', 'water', 'zebra', 'queen', 'orange', 'yellow']];
+const BUILD_WORDS = [CVC_WORDS, ['fish', 'nest', 'doll', 'lion', 'kite', 'eggs', 'girl'], ['train', 'water', 'zebra', 'queen']]; // she cannot read yet (30 Nov): five letters is the top step for now; six-letter words (orange, yellow) wait
 STN.build = {
   begin() { this.used = []; say('w-go'); this.round(); },
   round() {
