@@ -10,6 +10,24 @@ standalone interactive story, built in R, D3 or Svelte and hosted separately.
 
 ::: {.mk-entry}
 ::: {.mk-entry__thumb}
+[![](assets/projects/old-leaders-young-continent.jpg){fig-alt="93, the age of Africa's oldest leader, against 19, the age of the typical African, beside portraits of Paul Biya, Yoweri Museveni and Teodoro Obiang"}](/lab/old-leaders-young-continent/)
+:::
+::: {.mk-entry__body}
+[INTERACTIVE BEESWARM · LEADERS · 53 COUNTRIES]{.mk-entry__meta}
+
+### [Old Leaders, Young Continent](/lab/old-leaders-young-continent/)
+
+The typical African is 19½. The typical African leader is 67. Every leader
+appears as a face on a number line: how old they are, how they came to power,
+how long they have stayed, and the nine countries where most people alive today
+were born after their leader took power. Find your country and see the gap.
+
+[Explore the story →](/lab/old-leaders-young-continent/)
+:::
+:::
+
+::: {.mk-entry}
+::: {.mk-entry__thumb}
 [![](assets/projects/most-of-us-come-home.jpg){fig-alt="Title card of Most of Us Come Home: an open door with warm light falling across the floor"}](/lab/most-of-us-come-home/)
 :::
 ::: {.mk-entry__body}

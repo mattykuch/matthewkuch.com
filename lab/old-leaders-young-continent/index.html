@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Old Leaders, Young Continent | Matthew Kuch</title>
+  <meta name="description" content="Africa's leaders, one face each: how old they are, how they took power, how long they have stayed, and how many of their citizens were born after they took power." />
+  <link rel="canonical" href="https://matthewkuch.com/lab/old-leaders-young-continent/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Old Leaders, Young Continent">
+  <meta property="og:description" content="The typical African is 19½. The typical African leader is 67. Find your country and see the gap between the people and the person who leads them.">
+  <meta property="og:image" content="https://matthewkuch.com/lab/old-leaders-young-continent/share.jpg">
+  <meta property="og:url" content="https://matthewkuch.com/lab/old-leaders-young-continent/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="lib/d3.v7.min.js"></script>
+  <script src="data.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a class="home" href="https://matthewkuch.com/">← matthewkuch.com</a>
+  <h1>Old Leaders, Young Continent</h1>
+  <p class="dek">The typical African is <b id="africa-median">19½</b>. These are the <b id="n-leaders">53</b> people who lead them.</p>
+
+  <div class="tabs" role="radiogroup" aria-label="Choose a question">
+    <label><input type="radio" name="view" value="age" checked><span>How old?</span></label>
+    <label><input type="radio" name="view" value="route"><span>How did they take power?</span></label>
+    <label><input type="radio" name="view" value="tenure"><span>How long in power?</span></label>
+    <label><input type="radio" name="view" value="known"><span>Ever lived under anyone else?</span></label>
+  </div>
+
+  <h2 class="action-title" id="action-title" aria-live="polite"></h2>
+  <p class="action-sub" id="action-sub"></p>
+
+  <div id="chart"></div>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="card-head">
+      <label for="country-pick" class="pick-label">Find a country</label>
+      <select id="country-pick"></select>
+    </div>
+    <div id="card-body"></div>
+  </section>
+
+  <section class="notes">
+    <h3>How to read this</h3>
+    <p>Each circle is the person who holds executive power in 53 of Africa's 54 UN member states (Guinea-Bissau is left out; see the caveats) on
+      <span class="asof"></span>. Usually that is the president or king. Where the president is ceremonial and a prime
+      minister runs the government, the circle shows the prime minister (see the list of judgement calls below).
+      Circles are packed so they don't overlap, so each one sits as close as possible to its true value on the line.</p>
+    <p><b>"Typical citizen"</b> is the country's median age: half the population is younger, half older.
+      If a leader has been in power for longer than that, then more than half of the people alive in that country were
+      born after the leader took power, so they have never lived under anyone else.</p>
+    <details>
+      <summary>Judgement calls and caveats</summary>
+      <ul id="caveats"></ul>
+    </details>
+    <details>
+      <summary>Photo credits</summary>
+      <ul id="photo-credits" class="credits"></ul>
+      <p class="credits-note">No free photo found: <span id="no-photo"></span>.</p>
+    </details>
+    <p class="sources"><b>Sources</b>: Leaders, birth dates and dates in office: Wikipedia, checked against at least one
+      other source per leader (listed in the downloadable data) and re-checked against news reports on <span class="asof"></span>. Median age: UN World Population Prospects 2024,
+      medium projection for 2026, via Our World in Data.<br>
+      <b>Data</b>: <a href="data/leaders.csv" download>leaders.csv</a><br>
+      <b>Photos</b>: Wikimedia Commons, used under each photographer's free licence (listed below), cropped to circles.<br>
+      <b>Inspiration</b>: the idea of showing leaders as people grew out of <a href="https://github.com/nrennie/tidytuesday/tree/main/2026/2026-12-15" target="_blank" rel="noopener">Nicola Rennie</a>'s TidyTuesday pictogram of TIME's Person of the Year.<br>
+      <b>Visualization</b>: Matthew Kuch · <a href="https://matthewkuch.com">matthewkuch.com</a></p>
+  </section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="chart.js"></script>
+</body>
+</html>

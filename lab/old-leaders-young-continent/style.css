@@ -1,0 +1,127 @@
+/* matthewkuch.com theme (theme/brand.scss) */
+:root {
+  --ink: #1f2933; --slate: #16303d; --teal: #0f766e; --teal-lt: #14b8a6;
+  --amber: #b45309; --mist: #f6f8f9; --line: #dfe5e8; --grey: #5b6770;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font-family: var(--sans); background: #fff; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 32px 16px 56px; }
+a { color: var(--teal); text-decoration: none; }
+a:hover { color: var(--amber); }
+
+.kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; color: var(--teal); margin: 0 0 .4rem; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); color: var(--slate); margin: 0 0 .6rem; line-height: 1.08; letter-spacing: -.01em; }
+.dek { font-family: var(--serif); font-size: 1.15rem; line-height: 1.5; margin: 0 0 1.4rem; }
+
+/* Tabs: pill buttons in the site's teal, not a copy of the original's boxed control */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.2rem; }
+.tabs label { cursor: pointer; }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.tabs span { display: inline-block; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--teal); color: var(--teal); font-weight: 600; font-size: .98rem; transition: background .15s, color .15s; }
+.tabs label:hover span { background: #e7f4f2; }
+.tabs input:checked + span { background: var(--teal); color: #fff; }
+.tabs input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+.action-title { font-size: 1.35rem; color: var(--slate); margin: .3rem 0 .2rem; line-height: 1.25; min-height: 1.7em; }
+.action-sub { color: var(--grey); margin: 0 0 .4rem; font-size: 1rem; min-height: 1.3em; }
+
+/* The chart is wider than the text column: centred, up to 1240px, never wider than the window */
+#chart { width: min(1240px, calc(100vw - 40px)); position: relative; left: 50%; transform: translateX(-50%); }
+#chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (max-width: 560px) { #chart { width: 100%; left: 0; transform: none; } }
+.col-label { font-family: var(--sans); font-size: 15px; font-weight: 600; fill: var(--slate); }
+.col-count { font-family: var(--sans); font-size: 22px; font-weight: 700; fill: var(--teal); }
+.col-label.ghost, .col-count.ghost { fill: var(--grey); } /* was #8a969e: 2.8:1 on mist, below WCAG AA */
+.ghost-box { fill: var(--mist); stroke: #b9c3c8; stroke-dasharray: 4 4; }
+.ghost-note { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--grey); }
+.person { cursor: pointer; }
+.person:focus { outline: none; }
+.person:focus-visible { stroke: var(--slate); stroke-width: 1.5px; paint-order: stroke; } /* visible keyboard focus (was none) */
+.sel-ring { fill: none; stroke: var(--amber); stroke-width: 2; }
+.sel-name { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--amber); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+
+/* Country card */
+.card { background: var(--mist); border-radius: .6rem; padding: 16px 18px; margin: 10px 0 28px; border-left: 4px solid var(--amber); }
+.card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.pick-label { font-size: .85rem; font-weight: 600; color: var(--grey); text-transform: uppercase; letter-spacing: .05em; }
+select { font: inherit; font-size: 1rem; padding: 5px 8px; border: 1px solid #b9c3c8; border-radius: 6px; background: #fff; color: var(--ink); }
+.card h3 { margin: 4px 0 2px; color: var(--slate); font-size: 1.3rem; }
+.card .who { color: var(--grey); margin: 0 0 10px; }
+.bars { display: grid; grid-template-columns: 120px 1fr 44px; gap: 6px 10px; align-items: center; margin: 6px 0 10px; font-size: .95rem; }
+.bar { height: 14px; border-radius: 3px; }
+.bar.leader { background: var(--amber); }
+.bar.citizen { background: var(--grey); } /* was teal-lt: 2.3:1 on mist, below the 3:1 for graphics */
+.bar-num { font-weight: 700; text-align: right; }
+.verdict { font-family: var(--serif); font-size: 1.05rem; line-height: 1.5; margin: 6px 0 0; }
+.card .meta { font-size: .88rem; color: var(--grey); margin-top: 8px; }
+
+.notes { border-top: 1px solid var(--line); padding-top: 14px; font-size: .95rem; line-height: 1.55; }
+.notes h3 { color: var(--slate); font-size: 1.05rem; margin: 0 0 6px; }
+.notes details { margin: 8px 0 12px; }
+.notes summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+.notes ul { padding-left: 1.2rem; }
+.sources { color: var(--grey); font-size: .88rem; }
+
+.tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 6px; padding: 7px 10px; font-size: 13.5px; line-height: 1.35; opacity: 0; transition: opacity .12s; box-shadow: 0 4px 14px rgba(22,48,61,.14); max-width: 240px; z-index: 5; }
+
+@media (max-width: 560px) {
+  .tabs span { font-size: .9rem; padding: 6px 12px; }
+  .bars { grid-template-columns: 96px 1fr 38px; }
+  .col-label { font-size: 12px; }
+  .col-count { font-size: 18px; }
+  .ghost-note { font-size: 11px; }
+}
+
+/* ---------- Beeswarm ---------- */
+.leader { cursor: pointer; outline: none; }
+.face-bg { fill: #d7e9e6; }
+.initials { font-family: var(--sans); font-weight: 700; fill: var(--teal); pointer-events: none; }
+.ring { fill: none; stroke: #fff; stroke-width: 1.5; }
+.leader:hover .ring { stroke: var(--teal); stroke-width: 2.5; }
+.leader.selected .ring { stroke: var(--amber); stroke-width: 3.5; }
+.leader:focus-visible .ring { stroke: var(--slate); stroke-width: 3; stroke-dasharray: 3 2; }
+.axis .tick line { stroke: #e3e8eb; }
+.axis .tick text { font-family: var(--sans); font-size: 13px; fill: var(--grey); }
+.axis-title { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--grey); }
+.ref line { stroke: var(--slate); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ref text { font-family: var(--sans); font-size: 13.5px; font-weight: 700; fill: var(--slate); }
+.ref-citizen line { stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: none; }
+.ref-citizen text { fill: var(--teal); }
+.ref-zero line { stroke: var(--amber); stroke-dasharray: none; stroke-width: 2; }
+.ref-soft line { stroke: #9aa7ae; }
+.ref-soft text { fill: var(--grey); font-weight: 600; }
+.gap rect { fill: var(--mist); stroke: #c9d2d6; stroke-dasharray: 4 4; }
+.gap text { font-family: var(--serif); font-style: italic; font-size: 15px; fill: var(--grey); }
+.side { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--grey); }
+.side-1 { fill: var(--amber); }
+.row-label { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--slate); }
+.row-rule { stroke: var(--line); }
+.card-top { display: flex; gap: 14px; align-items: center; }
+.card-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--amber); flex: none; }
+.initials-big { display: flex; align-items: center; justify-content: center; background: #d7e9e6; color: var(--teal); font-weight: 700; font-size: 1.5rem; }
+.photo-credit { font-size: .78rem; color: var(--grey); margin: 6px 0 0; }
+.credits { font-size: .8rem; color: var(--grey); columns: 2; column-gap: 24px; }
+.credits-note { font-size: .82rem; color: var(--grey); }
+@media (max-width: 560px) {
+  .credits { columns: 1; }
+  .ref text, .side { font-size: 12px; }
+  .row-label { font-size: 12px; }
+}
+
+/* ---------- Compact header: the chart is the focus ---------- */
+.wrap { padding-top: 18px; }
+h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 .2rem; }
+.dek { font-size: 1rem; margin: 0 0 .7rem; color: var(--grey); }
+.dek b { color: var(--ink); }
+.tabs { gap: 6px; margin: 0 0 .6rem; }
+.tabs span { padding: 4px 12px; font-size: .9rem; }
+.action-title { font-size: 1.15rem; margin: 0 0 .1rem; min-height: 0; }
+.action-sub { font-size: .88rem; margin: 0; min-height: 0; }
+/* Never taller than the window, so the whole swarm is visible at once */
+#chart svg { max-height: calc(100vh - 210px); }
+@media (max-width: 560px) { #chart svg { max-height: none; } }
+
+.home { display: inline-block; font-size: .82rem; font-weight: 600; color: var(--grey); margin-bottom: 4px; }
+.home:hover { color: var(--amber); }
