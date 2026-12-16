@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pains, Gains and Lessons of My Life · Jimmy Milton Twebaze</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An Autobiography with 30 lessons and nuggets, by Jimmy Milton Twebaze. Turn the pages.">
+<meta property="og:title" content="The Pains, Gains and Lessons of My Life">
+<meta property="og:description" content="An Autobiography with 30 lessons and nuggets, by Jimmy Milton Twebaze. Turn the pages.">
+<meta property="og:image" content="https://matthewkuch.com/lab/pains-gains-and-lessons/share.jpg">
+<meta property="og:url" content="https://matthewkuch.com/lab/pains-gains-and-lessons/">
+<meta property="og:type" content="book">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Cinzel:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Pages are designed at 528 x 816 (5.5 x 8.5 in). 1u = 1/528 of the page width, so every size scales together. */
+  :root { --ink: #23201c; --rust: #a8452a; --gold: #d9bd78; --green: #1d3529; --paper: #fbf8f1; --cream: #f2e9d6; --cover: url(img/cover-a.jpg); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: radial-gradient(ellipse at 50% 35%, #2c3f35 0%, #18241e 55%, #0f1713 100%); color: #e9e0cc; font-family: 'Lato', system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 4px; font-size: 13px; letter-spacing: .04em; color: #b9ae96; }
+  header a { color: #b9ae96; text-decoration: none; } header a:hover { color: var(--gold); }
+  header .t { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: #d8ccb0; }
+
+  .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 12px; }
+  .shift { transition: transform .7s cubic-bezier(.4,.1,.2,1); }
+  .loading { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 22px; color: #d8ccb0; }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px 14px; flex-wrap: wrap; }
+  .controls .grp { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.06); border: 1px solid rgba(217,189,120,.18); border-radius: 22px; padding: 3px; }
+  .controls button { min-width: 34px; height: 34px; padding: 0 11px; border-radius: 18px; font-size: 14px; color: #e3d6b6; }
+  .controls button:hover, .controls button:focus-visible { background: rgba(217,189,120,.16); outline: none; }
+  .controls button[aria-pressed="true"] { background: var(--gold); color: #1d3529; font-weight: 700; }
+  .controls .pg { min-width: 108px; text-align: center; font-size: 13px; color: #cfc3a6; font-variant-numeric: tabular-nums; }
+  .controls .lab { font-size: 11px; letter-spacing: .16em; color: #9d927b; padding: 0 4px 0 10px; }
+  .hint { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); background: rgba(10,16,13,.82); color: #efe4c8; font-size: 13px; padding: 8px 16px; border-radius: 18px; pointer-events: none; transition: opacity .8s; white-space: nowrap; }
+
+  /* ---------- pages ---------- */
+  .page { background: var(--paper); color: var(--ink); container-type: size; overflow: hidden; }
+  .in { position: absolute; inset: 0; --u: calc(100cqw / 528); font-family: 'EB Garamond', serif; }
+  .page.left .in::after, .page.right .in::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; }
+  .page.left .in::after { right: 0; background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.08)); }
+  .page.right .in::after { left: 0; background: linear-gradient(90deg, rgba(0,0,0,.1), rgba(0,0,0,0)); }
+  .pad { position: absolute; top: calc(66*var(--u)); bottom: calc(64*var(--u)); left: calc(58*var(--u)); right: calc(58*var(--u)); overflow: hidden; }
+  .folio { position: absolute; bottom: calc(30*var(--u)); left: 0; right: 0; text-align: center; font-size: calc(11*var(--u)); color: #8a7f72; }
+  .rh { position: absolute; top: calc(32*var(--u)); left: 0; right: 0; text-align: center; font-family: 'Cinzel', serif; font-size: calc(8*var(--u)); letter-spacing: .28em; color: #8a7f72; }
+  .caps { font-family: 'Cinzel', serif; letter-spacing: .38em; color: var(--rust); font-size: calc(10.5*var(--u)); }
+  .disp { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.05; }
+
+  /* body text */
+  .flow { font-size: calc(13.3*var(--u)); line-height: 1.5; }
+  .flow p.b { text-align: justify; hyphens: auto; margin-bottom: calc(8*var(--u)); }
+  .flow p.b.sub { text-align: left; font-style: italic; color: #4a423b; margin-top: calc(6*var(--u)); margin-bottom: calc(3*var(--u)); }
+  .flow p.b.first::first-letter { float: left; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: calc(52*var(--u)); line-height: .8; padding: calc(5*var(--u)) calc(6*var(--u)) 0 0; color: var(--rust); }
+  .flow .hh { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: calc(17.5*var(--u)); line-height: 1.2; margin: calc(12*var(--u)) 0 calc(7*var(--u)); }
+  .flow .hh b, .flow .hh i { font-weight: 600; }
+  .flow .li { display: grid; grid-template-columns: calc(22*var(--u)) 1fr; margin: 0 0 calc(5*var(--u)) calc(6*var(--u)); }
+  .flow .li .mk { color: var(--rust); font-variant-numeric: lining-nums; }
+  .flow .li > div { text-align: left; }
+  .flow .ind { margin: 0 0 calc(4*var(--u)) calc(28*var(--u)); }
+  .flow .lab { font-family: 'Cinzel', serif; font-size: calc(10*var(--u)); letter-spacing: .3em; color: var(--rust); margin: calc(12*var(--u)) 0 calc(6*var(--u)); }
+  .flow .ls { display: grid; grid-template-columns: calc(34*var(--u)) 1fr; background: var(--cream); padding: calc(7*var(--u)) calc(12*var(--u)) calc(7*var(--u)) calc(8*var(--u)); margin-bottom: calc(4*var(--u)); font-family: 'Cormorant Garamond', serif; font-size: calc(15.5*var(--u)); line-height: 1.3; font-weight: 500; }
+  .flow .ls .key { font-weight: 700; color: var(--rust); font-size: calc(17*var(--u)); }
+  .flow .ls.cont .key { visibility: hidden; }
+  .flow .q { font-size: .72em; color: #8a7f72; vertical-align: super; }
+  .flow .gap, .gap { color: #9a8f82; }
+  .flow .cont { text-indent: 0 !important; }
+
+  /* chapter opener */
+  .copen { margin: calc(58*var(--u)) 0 calc(24*var(--u)); }
+  .copen .ct { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: calc(27*var(--u)); line-height: 1.12; margin-top: calc(14*var(--u)); }
+  .copen .ct b { font-weight: 600; }
+  .copen .ct u { text-decoration: none; }
+
+  /* covers + endpapers */
+  .cover-front .in { background: var(--cover) center / cover no-repeat; }
+  .cover-front .in::after, .cover-back .in::after, .endpaper .in::after { display: none; }
+  .cover-front .in::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 5%, rgba(255,255,255,.06) 9%, rgba(0,0,0,0) 13%); }
+  .endpaper .in { background-color: #1d3529; background-image:
+      radial-gradient(circle at 50% 50%, rgba(217,189,120,.28) 0 calc(2.2*var(--u)), transparent calc(2.6*var(--u))),
+      linear-gradient(45deg, transparent 47%, rgba(217,189,120,.12) 47% 53%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, rgba(217,189,120,.12) 47% 53%, transparent 53%);
+    background-size: calc(36*var(--u)) calc(36*var(--u)); }
+  .cover-back .in { background: radial-gradient(ellipse at 50% 40%, #2a4a3b 0%, #1d3529 60%, #152a20 100%); color: #e9dcb8; }
+  .cover-back .frame { position: absolute; inset: calc(22*var(--u)); border: 1px solid rgba(217,189,120,.5); }
+  .cover-back .qs { position: absolute; left: calc(66*var(--u)); right: calc(66*var(--u)); top: calc(150*var(--u)); text-align: center; font-family: 'Cormorant Garamond', serif; }
+  .cover-back .qs p { font-style: italic; font-size: calc(23*var(--u)); line-height: 1.3; color: var(--gold); }
+  .cover-back .qs p + p { margin-top: calc(30*var(--u)); font-size: calc(19*var(--u)); color: #e9dcb8; }
+  .cover-back .qs small { display: block; margin-top: calc(22*var(--u)); font-family: 'Cinzel', serif; font-size: calc(10*var(--u)); letter-spacing: .3em; color: #c9b27a; }
+  .cover-back .bot { position: absolute; left: 0; right: 0; bottom: calc(52*var(--u)); text-align: center; font-family: 'Cinzel', serif; letter-spacing: .3em; font-size: calc(11*var(--u)); color: var(--gold); }
+
+  /* front matter */
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 calc(60*var(--u)); }
+  .tp .disp { font-size: calc(34*var(--u)); letter-spacing: .02em; }
+  .tp .sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: calc(18*var(--u)); color: #5b524a; margin: calc(22*var(--u)) 0 calc(34*var(--u)); }
+  .tp .au { font-family: 'EB Garamond', serif; font-size: calc(15*var(--u)); letter-spacing: .04em; }
+  .orn { width: calc(110*var(--u)); margin: calc(24*var(--u)) 0; }
+  .ded .w { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: calc(34*var(--u)); }
+  .front .pic { width: calc(300*var(--u)); height: calc(372*var(--u)); background: url(img/portrait-engrave.png) 42% 10% / 150% auto no-repeat, radial-gradient(ellipse at 50% 45%, #f6eedb, #ece0c3); border-radius: calc(150*var(--u)) calc(150*var(--u)) calc(8*var(--u)) calc(8*var(--u)); box-shadow: 0 0 0 1.5px var(--gold), 0 0 0 calc(6*var(--u)) var(--paper), 0 0 0 calc(7*var(--u)) rgba(217,189,120,.7); }
+  .front .nm { margin-top: calc(26*var(--u)); font-family: 'Cinzel', serif; letter-spacing: .3em; font-size: calc(11*var(--u)); color: #6b6158; }
+  .toc .row { display: grid; grid-template-columns: 1fr auto; column-gap: calc(14*var(--u)); align-items: baseline; padding: calc(8*var(--u)) 0; border-bottom: 1px solid rgba(35,32,28,.1); }
+  .toc .row button { text-align: left; font-family: 'Cormorant Garamond', serif; font-size: calc(15.5*var(--u)); line-height: 1.22; color: var(--ink); }
+  .toc .row button:hover { color: var(--rust); }
+  .toc .row button * { pointer-events: none; }   /* so the click lands on the button, not on a bold word inside it (which would also turn the page) */
+  .toc .row .lbl { display: block; font-family: 'Cinzel', serif; font-size: calc(8.5*var(--u)); letter-spacing: .3em; color: var(--rust); margin-bottom: calc(3*var(--u)); pointer-events: none; }
+  .toc .row .pn { font-size: calc(13*var(--u)); color: #8a7f72; font-variant-numeric: lining-nums; }
+
+  /* albums */
+  .album .in { background: #f6f1e6; }
+  .album .cap { position: absolute; left: 0; right: 0; bottom: calc(46*var(--u)); text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: calc(21*var(--u)); color: #4a423b; }
+  .album .grid { position: absolute; top: calc(50*var(--u)); left: calc(40*var(--u)); right: calc(40*var(--u)); bottom: calc(96*var(--u)); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: calc(16*var(--u)); }
+  .album .ph { background: center / contain no-repeat; filter: drop-shadow(0 calc(3*var(--u)) calc(6*var(--u)) rgba(0,0,0,.22)); transition: transform .25s; }
+  .album .ph:hover { transform: scale(1.03); }
+
+  /* lesson deck */
+  .deck .in { background: var(--cream); }
+  .deck .disp { font-size: calc(32*var(--u)); margin: calc(10*var(--u)) 0 calc(6*var(--u)); text-align: center; }
+  .deck .sub { font-style: italic; font-size: calc(13.5*var(--u)); color: #6b6158; margin-bottom: calc(24*var(--u)); text-align: center; }
+  .card { position: relative; height: calc(390*var(--u)); perspective: 1200px; }
+  .card .face { position: absolute; inset: 0; background: #fffdf7; border-radius: calc(10*var(--u)); box-shadow: 0 calc(2*var(--u)) calc(4*var(--u)) rgba(0,0,0,.08), 0 calc(14*var(--u)) calc(30*var(--u)) rgba(80,50,20,.14); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: calc(30*var(--u)) calc(34*var(--u)); transition: transform .55s cubic-bezier(.3,.1,.2,1), opacity .55s; }
+  .card .face::before { content: ""; position: absolute; inset: calc(10*var(--u)); border: 1px solid rgba(168,69,42,.25); border-radius: calc(6*var(--u)); pointer-events: none; }
+  .card .stack { position: absolute; inset: 0; border-radius: calc(10*var(--u)); background: #f8f1e1; box-shadow: 0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.08); }
+  .card .s1 { transform: rotate(2.4deg) translate(calc(6*var(--u)), calc(4*var(--u))); }
+  .card .s2 { transform: rotate(-1.6deg) translate(calc(-5*var(--u)), calc(6*var(--u))); }
+  .card .flipping { transform: rotateY(90deg) scale(.96); opacity: .4; }
+  .card .letter { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: calc(50*var(--u)); line-height: 1; color: var(--rust); }
+  .card .lt { font-family: 'Cormorant Garamond', serif; font-size: calc(20*var(--u)); line-height: 1.3; font-weight: 500; margin: calc(14*var(--u)) 0; }
+  .card .ch { font-family: 'Cinzel', serif; font-size: calc(9.5*var(--u)); letter-spacing: .26em; color: #8a7f72; }
+  .deck .draw { display: block; margin: calc(24*var(--u)) auto 0; font-family: 'Cinzel', serif; font-size: calc(11*var(--u)); letter-spacing: .22em; color: #fff; background: var(--rust); padding: calc(12*var(--u)) calc(22*var(--u)); border-radius: calc(30*var(--u)); box-shadow: 0 calc(4*var(--u)) calc(12*var(--u)) rgba(168,69,42,.3); }
+  .deck .draw:hover { background: #8f3720; }
+  .deck .count { text-align: center; margin-top: calc(10*var(--u)); font-size: calc(11.5*var(--u)); color: #8a7f72; font-style: italic; }
+
+  /* colophon + blank */
+  .colo .center p { font-size: calc(13.5*var(--u)); line-height: 1.55; color: #4a423b; margin-bottom: calc(10*var(--u)); }
+  .colo .again { margin-top: calc(18*var(--u)); font-family: 'Cinzel', serif; font-size: calc(10.5*var(--u)); letter-spacing: .22em; color: var(--rust); border: 1px solid rgba(168,69,42,.5); padding: calc(10*var(--u)) calc(18*var(--u)); border-radius: calc(30*var(--u)); }
+  .blank .orn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .5; }
+
+  /* measuring page used while laying out the text (never shown) */
+  #measure { position: fixed; left: -4000px; top: 0; width: 528px; height: 816px; visibility: hidden; }
+
+  /* lightbox + reading mode */
+  .lb { position: fixed; inset: 0; background: rgba(8,12,10,.88); display: none; align-items: center; justify-content: center; flex-direction: column; z-index: 50; cursor: zoom-out; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 90vw; max-height: 80vh; border: 10px solid #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .lb .c { margin-top: 14px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: #efe4c8; }
+  .reader { position: fixed; inset: 0; z-index: 40; background: rgba(8,12,10,.9); display: none; align-items: center; justify-content: center; padding: 14px; --u: clamp(1.2px, calc(0.35vw + 1px), 1.5px); }
+  .reader.on { display: flex; }
+  .reader .rbox { position: relative; width: min(660px, 100%); max-height: calc(100vh - 28px); overflow-y: auto; background: var(--paper); color: var(--ink); border-radius: 8px; padding: 30px 24px 24px; font-family: 'EB Garamond', serif; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .reader .flow { position: static; }
+  .reader .flow p.b { text-align: left; hyphens: manual; }
+  .reader .copen { margin-top: 10px; }
+  .reader .rclose { position: sticky; top: 0; float: right; margin: -16px -8px 0 0; font-family: 'Lato', sans-serif; font-size: 13px; letter-spacing: .08em; color: #fff; background: var(--rust); border-radius: 16px; padding: 7px 14px; z-index: 2; }
+  .reader .part + .part { border-top: 1px solid rgba(35,32,28,.12); margin-top: 22px; padding-top: 22px; }
+  .reader .none { font-style: italic; color: #6b6158; font-size: 18px; text-align: center; padding: 30px 0; }
+
+  @media (max-width: 700px) {
+    header .t { display: none; }
+    .controls .lab { display: none; }
+    .hint { bottom: 128px; white-space: normal; text-align: center; width: 86vw; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="/">← matthewkuch.com</a>
+  <span class="t">The Pains, Gains and Lessons of My Life</span>
+  <span>Jimmy Milton Twebaze</span>
+</header>
+
+<div class="stage"><div class="loading" id="loading">Binding the book…</div><div class="shift" id="shift" hidden><div id="book">
+
+  <!-- ===== front matter ===== -->
+  <div class="page cover-front" data-density="hard"><div class="in" role="img" aria-label="Front cover: The Pains, Gains and Lessons of My Life by Jimmy Milton Twebaze, with an engraved portrait of the author"></div></div>
+  <div class="page endpaper" data-density="hard"><div class="in"></div></div>
+  <div class="page tp"><div class="in"><div class="center">
+    <div class="disp">THE PAINS, GAINS AND LESSONS OF MY LIFE</div>
+    <div class="sub">An Autobiography with 30 lessons and nuggets.</div>
+    <div class="au">by Jimmy Milton Twebaze</div>
+  </div></div></div>
+  <div class="page ded"><div class="in"><div class="center"><div class="w">With Love</div></div></div></div>
+  <div class="page toc"><div class="in"><div class="pad">
+    <div class="caps" style="margin:calc(6*var(--u)) 0 calc(18*var(--u))">CONTENTS</div>
+    <div id="toc"></div>
+  </div></div></div>
+  <div class="page front"><div class="in"><div class="center">
+    <div class="pic" role="img" aria-label="Engraved portrait of Jimmy Milton Twebaze"></div>
+    <div class="nm">JIMMY MILTON TWEBAZE</div>
+  </div></div></div>
+
+  <!-- ===== his text is laid out into pages here by the script ===== -->
+  <div id="body-anchor" hidden></div>
+
+  <!-- ===== his photo albums, with his captions ===== -->
+  <div class="page album" id="albums-start"><div class="in"><div class="grid">
+    <button class="ph" style="background-image:url(img/album/a1-collage.jpg)" data-zoom="img/album/a1-collage.jpg" data-cap="from 1 to 19 years" aria-label="Photo, from 1 to 19 years"></button>
+    <button class="ph" style="background-image:url(img/album/a1-group.jpg)" data-zoom="img/album/a1-group.jpg" data-cap="from 1 to 19 years" aria-label="Photo, from 1 to 19 years"></button>
+    <button class="ph" style="background-image:url(img/album/a1-twomen.jpg)" data-zoom="img/album/a1-twomen.jpg" data-cap="from 1 to 19 years" aria-label="Photo, from 1 to 19 years"></button>
+    <button class="ph" style="background-image:url(img/album/a1-statue.jpg)" data-zoom="img/album/a1-statue.jpg" data-cap="from 1 to 19 years" aria-label="Photo, from 1 to 19 years"></button>
+  </div><div class="cap">from 1 to 19 years</div></div></div>
+  <div class="page album"><div class="in"><div class="grid">
+    <button class="ph" style="background-image:url(img/album/a2-bluesuit.jpg)" data-zoom="img/album/a2-bluesuit.jpg" data-cap="from 20 to 25 years" aria-label="Photo, from 20 to 25 years"></button>
+    <button class="ph" style="background-image:url(img/album/a2-group.jpg)" data-zoom="img/album/a2-group.jpg" data-cap="from 20 to 25 years" aria-label="Photo, from 20 to 25 years"></button>
+    <button class="ph" style="background-image:url(img/album/a2-school.jpg)" data-zoom="img/album/a2-school.jpg" data-cap="from 20 to 25 years" aria-label="Photo, from 20 to 25 years"></button>
+    <button class="ph" style="background-image:url(img/album/a2-sign.jpg)" data-zoom="img/album/a2-sign.jpg" data-cap="from 20 to 25 years" aria-label="Photo, from 20 to 25 years"></button>
+  </div><div class="cap">from 20 to 25 years</div></div></div>
+  <div class="page album"><div class="in"><div class="grid">
+    <button class="ph" style="background-image:url(img/album/a3-twomen.jpg)" data-zoom="img/album/a3-twomen.jpg" data-cap="from 26 to 30 years" aria-label="Photo, from 26 to 30 years"></button>
+    <button class="ph" style="background-image:url(img/album/a3-threemen.jpg)" data-zoom="img/album/a3-threemen.jpg" data-cap="from 26 to 30 years" aria-label="Photo, from 26 to 30 years"></button>
+    <button class="ph" style="background-image:url(img/album/a3-projector.jpg)" data-zoom="img/album/a3-projector.jpg" data-cap="from 26 to 30 years" aria-label="Photo, from 26 to 30 years"></button>
+    <button class="ph" style="background-image:url(img/album/a3-group.jpg)" data-zoom="img/album/a3-group.jpg" data-cap="from 26 to 30 years" aria-label="Photo, from 26 to 30 years"></button>
+  </div><div class="cap">from 26 to 30 years</div></div></div>
+  <div class="page album"><div class="in"><div class="grid">
+    <button class="ph" style="background-image:url(img/album/a4-serowe.jpg)" data-zoom="img/album/a4-serowe.jpg" data-cap="from 31 to 40 years" aria-label="Photo, from 31 to 40 years"></button>
+    <button class="ph" style="background-image:url(img/album/a4-truck.jpg)" data-zoom="img/album/a4-truck.jpg" data-cap="from 31 to 40 years" aria-label="Photo, from 31 to 40 years"></button>
+    <button class="ph" style="background-image:url(img/album/a4-table.jpg)" data-zoom="img/album/a4-table.jpg" data-cap="from 31 to 40 years" aria-label="Photo, from 31 to 40 years"></button>
+    <button class="ph" style="background-image:url(img/album/a4-dance.jpg)" data-zoom="img/album/a4-dance.jpg" data-cap="from 31 to 40 years" aria-label="Photo, from 31 to 40 years"></button>
+  </div><div class="cap">from 31 to 40 years</div></div></div>
+  <div class="page album"><div class="in"><div class="grid">
+    <button class="ph" style="background-image:url(img/album/a5-buffet.jpg)" data-zoom="img/album/a5-buffet.jpg" data-cap="from 41 to 50 years" aria-label="Photo, from 41 to 50 years"></button>
+    <button class="ph" style="background-image:url(img/album/a5-group.jpg)" data-zoom="img/album/a5-group.jpg" data-cap="from 41 to 50 years" aria-label="Photo, from 41 to 50 years"></button>
+    <button class="ph" style="background-image:url(img/album/a5-blue.jpg)" data-zoom="img/album/a5-blue.jpg" data-cap="from 41 to 50 years" aria-label="Photo, from 41 to 50 years"></button>
+    <button class="ph" style="background-image:url(img/album/a5-outdoor.jpg)" data-zoom="img/album/a5-outdoor.jpg" data-cap="from 41 to 50 years" aria-label="Photo, from 41 to 50 years"></button>
+  </div><div class="cap">from 41 to 50 years</div></div></div>
+
+  <!-- ===== back matter ===== -->
+  <div class="page deck" id="deck"><div class="in"><div class="pad">
+    <div class="caps" style="text-align:center">30 LESSONS AND NUGGETS</div>
+    <div class="disp">Draw a Lesson</div>
+    <div class="sub">Every lesson in the book, in his words.</div>
+    <div class="card">
+      <div class="stack s1"></div><div class="stack s2"></div>
+      <div class="face"><div class="letter"></div><div class="lt"></div><div class="ch"></div></div>
+    </div>
+    <button class="draw" data-act="draw">DRAW ANOTHER LESSON</button>
+    <div class="count"></div>
+  </div></div></div>
+  <div class="page colo"><div class="in"><div class="center">
+    <svg class="orn" viewBox="0 0 120 14"><g fill="none" stroke="#a8452a" stroke-width="1"><path d="M2 7 H46"/><path d="M74 7 H118"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#a8452a"/></g></svg>
+    <p>This online edition gives the full text of <i>The Pains, Gains and Lessons of My Life</i>, first printed in December 2026 for the author’s sixty-fifth birthday, exactly as he wrote it.</p>
+    <p>The portrait was drawn in code from the author’s own photograph. Design by Matthew Kuch.</p>
+    <button class="again" data-go="0">BACK TO THE COVER</button>
+  </div></div></div>
+  <div class="page endpaper" data-density="hard"><div class="in"></div></div>
+  <div class="page cover-back" data-density="hard"><div class="in">
+    <div class="frame"></div>
+    <div class="qs">
+      <p>“Your teacher can open the door, but you must enter by yourself.”</p>
+      <p>“My hope however, is someone out there will get a message from my mess of experience.”</p>
+      <small>JIMMY MILTON TWEBAZE</small>
+    </div>
+    <div class="bot">THE PAINS, GAINS AND LESSONS OF MY LIFE</div>
+  </div></div>
+
+</div></div></div>
+
+<div class="page" id="measure"><div class="in"><div class="rh"></div><div class="pad"><div class="flow"></div></div></div></div>
+
+<nav class="controls" aria-label="Book controls">
+  <div class="grp">
+    <button id="prev" aria-label="Previous page">‹</button>
+    <span class="pg" id="pg">Cover</span>
+    <button id="next" aria-label="Next page">›</button>
+  </div>
+  <div class="grp" role="group" aria-label="Choose a cover design">
+    <span class="lab">COVER</span>
+    <button data-cover="a" aria-pressed="true">A</button>
+    <button data-cover="b" aria-pressed="false">B</button>
+    <button data-cover="c" aria-pressed="false">C</button>
+  </div>
+  <div class="grp">
+    <button id="read" title="Read this page in large type" aria-label="Read this page in large type">Aa</button>
+    <button id="snd" aria-pressed="true" title="Page sound">♪</button>
+    <button id="fs" title="Full screen" aria-label="Full screen">⤢</button>
+  </div>
+</nav>
+<div class="hint" id="hint">Drag a corner, tap, or use the arrow keys to turn the page</div>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Reading mode"><div class="rbox"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><img alt=""><div class="c"></div></div>
+
+<script src="book-data.js"></script>
+<script src="js/page-flip.browser.js"></script>
+<script>
+(async function () {
+const { blocks, lessons } = window.BOOK;
+const ORN = '<svg class="orn" viewBox="0 0 120 14"><g fill="none" stroke="#a8452a" stroke-width="1"><path d="M2 7 H46"/><path d="M74 7 H118"/><path d="M60 1 L66 7 L60 13 L54 7 Z" fill="#a8452a"/></g></svg>';
+
+// ---------------- 1. lay his text out into pages ----------------
+await Promise.all(['400 13px "EB Garamond"', 'italic 400 13px "EB Garamond"', '700 13px "EB Garamond"', 'italic 700 13px "EB Garamond"',
+  '600 20px "Cormorant Garamond"', '500 20px "Cormorant Garamond"', '700 20px "Cormorant Garamond"', 'italic 500 20px "Cormorant Garamond"', '500 10px Cinzel'].map(f => document.fonts.load(f)));
+
+const measure = document.getElementById('measure'), mflow = measure.querySelector('.flow'), mpad = measure.querySelector('.pad');
+const LIMIT = () => mpad.clientHeight - 4;           // a little slack so other screen sizes never overflow
+const fits = () => mflow.scrollHeight <= LIMIT();
+
+function el(b, opts = {}) {
+  const d = document.createElement('div');
+  if (b.t === 'p') { const p = document.createElement('p'); p.className = 'b' + (b.sub ? ' sub' : '') + (opts.first ? ' first' : '') + (opts.cont ? ' cont' : ''); p.innerHTML = b.html; return p; }
+  if (b.t === 'h') { d.className = 'hh'; d.innerHTML = b.html; return d; }
+  if (b.t === 'li') { d.className = 'li'; d.innerHTML = `<span class="mk">${opts.cont ? '' : b.marker}</span><div>${b.html}</div>`; return d; }
+  if (b.t === 'indent') { d.className = 'ind'; d.innerHTML = b.html; return d; }
+  if (b.t === 'lessonLabel') { d.className = 'lab'; d.innerHTML = b.html; return d; }
+  if (b.t === 'lesson') { d.className = 'ls' + (opts.cont ? ' cont' : ''); d.innerHTML = `<span class="key">${b.key}</span><div>${b.html}</div>`; return d; }
+  if (b.t === 'chapter') { d.className = 'copen'; d.innerHTML = `<div class="caps">${b.label}</div><div class="ct">${b.html}</div>`; return d; }
+}
+// split an HTML string at a word boundary, keeping open tags balanced on both sides
+function tokens(html) { return html.match(/<[^>]+>|[^<\s]+|\s+/g) || []; }
+function splitAt(html, nWords) {
+  const tk = tokens(html); let words = 0, i = 0; const stack = [];
+  for (; i < tk.length; i++) {
+    const t = tk[i];
+    if (t[0] === '<') { if (t[1] === '/') stack.pop(); else stack.push(t); continue; }
+    if (/^\s+$/.test(t)) continue;
+    if (words === nWords) break; words++;
+  }
+  const head = tk.slice(0, i).join('').replace(/\s+$/, '') + stack.slice().reverse().map(t => '</' + t.slice(1).split(/[\s>]/)[0] + '>').join('');
+  const tail = stack.join('') + tk.slice(i).join('').replace(/^\s+/, '');
+  return [head, tail];
+}
+const countWords = html => tokens(html).filter(t => t[0] !== '<' && !/^\s+$/.test(t)).length;
+
+const pagesOut = [];
+let cur = null;
+function newPage(kind = 'text') { cur = { kind, nodes: [] }; pagesOut.push(cur); mflow.innerHTML = ''; }
+function commit(node) { cur.nodes.push(node.outerHTML); }
+
+// Front matter is 6 pages (0..5), so the first body page is index 6, a right-hand page.
+const FRONT = 6;
+const nextIsRight = () => (FRONT + pagesOut.length) % 2 === 0;
+newPage();
+let firstPara = true;
+for (const b of blocks) {
+  if (b.t === 'chapter') {                                   // every chapter opens on a right-hand page
+    if (mflow.children.length) { if (!nextIsRight()) pagesOut.push({ kind: 'blank', nodes: [] }); newPage('opener'); }
+    else cur.kind = 'opener';
+    cur.chapter = b; const n = el(b); mflow.appendChild(n); commit(n); firstPara = true; continue;
+  }
+  const opts = { first: b.t === 'p' && firstPara && !b.sub && /^[A-Za-z]/.test(b.html) };
+  let node = el(b, opts); mflow.appendChild(node);
+  if (fits()) { commit(node); if (b.t === 'p' && !b.sub) firstPara = false; continue; }
+  mflow.removeChild(node);
+  // split long paragraphs, list items and lessons across the page break
+  if (['p', 'li', 'lesson', 'indent'].includes(b.t)) {
+    const total = countWords(b.html); let lo = 0, hi = total;
+    while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); const [h] = splitAt(b.html, mid); const t = el({ ...b, html: h }, opts); mflow.appendChild(t); const ok = fits(); mflow.removeChild(t); if (ok) lo = mid; else hi = mid - 1; }
+    if (lo >= 3 && total - lo >= 2) {
+      const [h, rest] = splitAt(b.html, lo); const t = el({ ...b, html: h }, opts); mflow.appendChild(t); commit(t);
+      newPage(); const r = el({ ...b, html: rest }, { cont: true }); mflow.appendChild(r); commit(r);
+      if (b.t === 'p' && !b.sub) firstPara = false; continue;
+    }
+  }
+  // carry a heading, lesson label or subhead left at the bottom of the page over with its text
+  const carry = [];
+  while (cur.nodes.length && cur.kind !== 'opener') {
+    const lastEl = mflow.lastElementChild;
+    if (lastEl && (lastEl.classList.contains('hh') || lastEl.classList.contains('lab') || lastEl.classList.contains('sub'))) { carry.unshift(lastEl.outerHTML); cur.nodes.pop(); mflow.removeChild(lastEl); } else break;
+  }
+  newPage();
+  for (const c of carry) { mflow.insertAdjacentHTML('beforeend', c); cur.nodes.push(c); }
+  node = el(b, { first: false }); mflow.appendChild(node); commit(node);
+  if (b.t === 'p' && !b.sub) firstPara = false;
+}
+
+// build the real page elements
+const anchor = document.getElementById('body-anchor');
+let folio = 0;
+const bodyPages = [];
+pagesOut.forEach((pg, i) => {
+  const d = document.createElement('div'); folio++;
+  if (pg.kind === 'blank') { d.className = 'page blank'; d.innerHTML = `<div class="in">${ORN}</div>`; }
+  else {
+    d.className = 'page text readable'; d.dataset.folio = folio;
+    if (pg.chapter) d.dataset.chapter = pg.chapter.n;
+    const rh = pg.kind === 'opener' ? '' : `<div class="rh">${(FRONT + i) % 2 ? 'JIMMY MILTON TWEBAZE' : 'THE PAINS, GAINS AND LESSONS OF MY LIFE'}</div>`;
+    d.innerHTML = `<div class="in">${rh}<div class="pad"><div class="flow">${pg.nodes.join('')}</div></div><div class="folio">${folio}</div></div>`;
+  }
+  anchor.before(d); bodyPages.push(d);
+});
+measure.remove();
+
+// albums start on a left-hand page (so each spread shows two albums); keep the total even for the back cover
+const albums = document.getElementById('albums-start');
+if ([...document.querySelectorAll('#book > .page')].indexOf(albums) % 2 === 0) { const d = document.createElement('div'); d.className = 'page blank'; d.innerHTML = `<div class="in">${ORN}</div>`; albums.before(d); }
+if (document.querySelectorAll('#book > .page').length % 2) { const d = document.createElement('div'); d.className = 'page blank'; d.innerHTML = `<div class="in">${ORN}</div>`; document.getElementById('deck').before(d); }
+
+// contents: his chapter titles with page numbers
+const PAGES = [...document.querySelectorAll('#book > .page')];
+const idxOf = x => PAGES.indexOf(x);
+const firstBody = bodyPages.find(p => p.classList.contains('text'));
+const rows = [{ lbl: '', title: '<i>This is about my experiences…</i>', go: idxOf(firstBody), pn: firstBody.dataset.folio }];
+PAGES.forEach(p => { if (p.dataset.chapter) { const b = blocks.find(x => x.t === 'chapter' && x.n == p.dataset.chapter); rows.push({ lbl: b.label, title: b.html.replace(/<\/?u>/g, ''), go: idxOf(p), pn: p.dataset.folio }); } });
+rows.push({ lbl: '', title: 'from 1 to 50 years', go: idxOf(albums), pn: '' });
+rows.push({ lbl: '', title: '30 lessons and nuggets', go: idxOf(document.getElementById('deck')), pn: '' });
+document.getElementById('toc').innerHTML = rows.map(r => `<div class="row"><button data-go="${r.go}">${r.lbl ? `<span class="lbl">${r.lbl}</span>` : ''}${r.title}</button><span class="pn">${r.pn}</span></div>`).join('');
+window.BOOK_LAYOUT = { pages: PAGES.length, bodyPages: bodyPages.length };
+
+// ---------------- 2. the flipping book ----------------
+document.getElementById('loading').remove(); document.getElementById('shift').hidden = false;
+const bookEl = document.getElementById('book');
+const W = 528, H = 816;
+function sizeBook() {
+  const st = document.querySelector('.stage'); const sw = st.clientWidth - 24, sh = st.clientHeight - 16;
+  const portrait = sw < 760;
+  const scale = Math.min(portrait ? sw / W : sw / (2 * W), sh / H);
+  const s = { w: Math.floor(W * scale), h: Math.floor(H * scale) };
+  document.getElementById('shift').style.width = (portrait ? s.w : 2 * s.w) + 'px';   // the library picks one or two pages from this width
+  return s;
+}
+const s0 = sizeBook();
+const pf = new St.PageFlip(bookEl, {
+  width: s0.w, height: s0.h, size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: false,
+  maxShadowOpacity: .45, flippingTime: 900, drawShadow: true, clickEventForward: true, startZIndex: 1, autoSize: true,
+});
+pf.loadFromHTML(PAGES);
+window.pf = pf;
+const N = pf.getPageCount();
+const shift = document.getElementById('shift');
+function centre(i) {
+  if (pf.getOrientation() !== 'landscape') { shift.style.transform = ''; return; }
+  const w = pf.getBoundsRect().pageWidth;
+  shift.style.transform = i === 0 ? `translateX(${-w / 2}px)` : i >= N - 1 ? `translateX(${w / 2}px)` : 'translateX(0)';
+}
+const pgLabel = document.getElementById('pg');
+function label(i) {
+  if (i === 0) return 'Cover'; if (i >= N - 1) return 'Back cover';
+  const land = pf.getOrientation() === 'landscape';
+  const a = land ? (i % 2 ? i : i - 1) : i;
+  const fs = [a, land ? a + 1 : null].map(k => k !== null && PAGES[k] && PAGES[k].dataset.folio).filter(Boolean);
+  return fs.length ? 'Page ' + fs.join('–') : (land ? `${a + 1}–${a + 2} of ${N}` : `${a + 1} of ${N}`);
+}
+function update(i) { pgLabel.textContent = label(i); centre(i); }
+window.update = update;
+pf.on('flip', e => update(e.data));
+pf.on('changeOrientation', () => update(pf.getCurrentPageIndex()));
+update(0);
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+  const s = sizeBook(); const curI = pf.getCurrentPageIndex();
+  pf.getSettings().width = s.w; pf.getSettings().height = s.h; pf.update(); pf.turnToPage(curI); update(curI);
+}, 200); });
+
+// ---------------- 3. controls ----------------
+const lb = document.getElementById('lb');
+const reader = document.getElementById('reader'), rbox = reader.querySelector('.rbox');
+document.getElementById('prev').onclick = () => pf.flipPrev();
+document.getElementById('next').onclick = () => pf.flipNext();
+addEventListener('keydown', e => {
+  if (lb.classList.contains('on') || reader.classList.contains('on')) { if (e.key === 'Escape') { closeLb(); closeReader(); } return; }
+  if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev();
+});
+document.getElementById('fs').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+document.querySelectorAll('[data-cover]').forEach(b => b.onclick = () => {
+  document.documentElement.style.setProperty('--cover', `url(img/cover-${b.dataset.cover}.jpg)`);
+  document.querySelectorAll('[data-cover]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  if (pf.getCurrentPageIndex() !== 0) pf.flip(0);
+});
+['b', 'c'].forEach(k => { const i = new Image(); i.src = `img/cover-${k}.jpg`; });
+// clicks inside pages are delegated, because portrait mode clones the pages
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-zoom],[data-act]'); if (!t) return;
+  if (t.dataset.go !== undefined) { e.stopPropagation(); pf.flip(+t.dataset.go); }
+  else if (t.dataset.zoom) openLb(t.dataset.zoom, t.dataset.cap);
+  else if (t.dataset.act === 'draw') draw();
+  else if (t.dataset.act === 'close-reader') closeReader();
+}, true);
+
+function openLb(src, cap) { lb.querySelector('img').src = src; lb.querySelector('img').alt = cap || ''; lb.querySelector('.c').textContent = cap || ''; lb.classList.add('on'); }
+function closeLb() { lb.classList.remove('on'); }
+lb.onclick = closeLb;
+
+// reading mode: the current page(s) in large type
+function openReader() {
+  const i = pf.getCurrentPageIndex();
+  const idx = pf.getOrientation() === 'landscape' ? (i % 2 ? [i, i + 1] : [i]) : [i];
+  rbox.innerHTML = '<button class="rclose" data-act="close-reader">Close ✕</button>';
+  let any = false;
+  idx.forEach(k => { const pg = PAGES[k]; if (!pg || !pg.classList.contains('readable')) return; const f = pg.querySelector('.flow'); if (!f) return; any = true;
+    const part = document.createElement('div'); part.className = 'part'; part.appendChild(f.cloneNode(true)); rbox.appendChild(part); });
+  if (!any) rbox.insertAdjacentHTML('beforeend', '<p class="none">Nothing to read in large type on this page. Turn to a page of text.</p>');
+  reader.classList.add('on'); rbox.scrollTop = 0;
+}
+function closeReader() { reader.classList.remove('on'); }
+window.openReader = openReader;
+document.getElementById('read').onclick = openReader;
+reader.addEventListener('click', e => { if (e.target === reader) closeReader(); });
+
+// lesson deck: all of his lettered lessons, shuffled, no repeats until all are seen
+const CH = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+let order = [], seen = 1;
+function shuffle() { order = lessons.map((_, i) => i).sort(() => Math.random() - .5); }
+function show(L, anim) {
+  document.querySelectorAll('.card .face').forEach(f => {
+    const set = () => { f.querySelector('.letter').textContent = L.k; f.querySelector('.lt').textContent = L.text; f.querySelector('.ch').textContent = 'FROM CHAPTER ' + CH[L.ch].toUpperCase(); f.classList.remove('flipping'); };
+    if (anim) { f.classList.add('flipping'); setTimeout(set, 280); } else set();
+  });
+  document.querySelectorAll('.deck .count').forEach(c => c.textContent = `${seen} drawn so far`);
+}
+function draw() { if (!order.length) { shuffle(); seen = 0; } seen++; show(lessons[order.shift()], true); rustle(.22, .12, 3400, 1800); }
+shuffle(); order = order.filter(i => i !== 0); show(lessons[0], false);
+window.draw = draw;
+
+// sound: a soft paper rustle made from filtered noise (no audio files)
+let ac = null, soundOn = true;
+const snd = document.getElementById('snd');
+snd.onclick = () => { soundOn = !soundOn; snd.setAttribute('aria-pressed', soundOn); };
+function rustle(dur = .42, gain = .16, f0 = 2600, f1 = 900) {
+  if (!soundOn) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) { const t = i / len; d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.15)), 1.6) * (0.6 + 0.4 * Math.random()); }
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = .7;
+    bp.frequency.setValueAtTime(f0, ac.currentTime); bp.frequency.exponentialRampToValueAtTime(f1, ac.currentTime + dur);
+    const g = ac.createGain(); g.gain.value = gain;
+    src.connect(bp).connect(g).connect(ac.destination); src.start();
+  } catch (e) {}
+}
+pf.on('changeState', e => { if (e.data === 'flipping') rustle(); });
+
+const hint = document.getElementById('hint');
+if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Swipe or tap the page edge to turn. Tap Aa to read in large type.';
+setTimeout(() => hint.style.opacity = 0, 5200);
+pf.on('flip', () => hint.style.opacity = 0);
+window.BOOK_READY = true;
+})();
+</script>
+</body>
+</html>
