@@ -4,7 +4,7 @@ date: "2025-08-11"
 categories: [Health Financing, Global Health]
 image: "images/before_n_after_donor_funding_visual_v2.jpg"
 image-alt: "Government health spending before and after donor funding arrives"
-description: "This post explores the displacement effect and how it shapes government investment decision making"
+description: "For every $1 donors spend on health in Africa, governments can cut their own health spending by up to $1.14. The displacement effect, and three ways to fix it."
 ---
 
 ### **The Math is not "Math-ing"**

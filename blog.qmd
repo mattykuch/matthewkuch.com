@@ -1,7 +1,7 @@
 ---
 title: "Blog"
 pagetitle: "Blog: Health Financing & Political Economy"
-description: "Essays on health financing, global health, political economy and supply chains."
+description: "Essays on development finance, health financing, global health, political economy, supply chains and data visualisation."
 page-layout: full
 toc: false
 listing:
