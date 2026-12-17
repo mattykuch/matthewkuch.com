@@ -1,6 +1,6 @@
 ---
-pagetitle: "Health Financing & Global Health Consultant"
-description: "Management consultant in global health and writer. Health financing, political economy, data visualisation and supply chains."
+pagetitle: "Development Financing & Global Health"
+description: "Management consultant in development finance and global health, and writer. Health financing, political economy, data visualisation and supply chains."
 page-layout: full
 toc: false
 listing:
@@ -22,17 +22,21 @@ listing:
 ::: {.mk-hero__text}
 # Matthew Kuch
 
-I am a management consultant working in global health, and a writer. For more
-than a decade I have worked on how health systems are financed and how they
-deliver, at [Gavi, the Vaccine Alliance](https://www.gavi.org) in Geneva, the
-[Clinton Health Access Initiative](https://www.clintonhealthaccess.org) in
-Uganda and Lesotho, and Deloitte Consulting before that.
+I am a management consultant working in development finance and global health,
+and a writer. For more than a decade I have worked on how health systems are
+financed and how they deliver, at [Gavi, the Vaccine Alliance](https://www.gavi.org)
+in Geneva, the [Clinton Health Access Initiative](https://www.clintonhealthaccess.org)
+in Uganda, Lesotho and Papua New Guinea, and Deloitte Consulting, where my career
+began. Today I am part of the investment team at a new philanthropic initiative
+focused on maternal and newborn health in Africa.
 
 I write about where money, politics and public health meet, and I use data and
-visual storytelling to make those arguments land. Most of what I publish starts
-as a question I could not answer from a spreadsheet.
+visual storytelling to make those arguments land. Most of my pieces start with
+a question I ran into at work, such as where a health budget actually went, or
+why a well-funded programme still stalled.
 
 ::: {.mk-topics}
+- Development Finance
 - Health Financing
 - Global Health
 - Political Economy

@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-pagetitle: "Blog — Health Financing & Political Economy"
+pagetitle: "Blog: Health Financing & Political Economy"
 description: "Essays on health financing, global health, political economy and supply chains."
 page-layout: full
 toc: false

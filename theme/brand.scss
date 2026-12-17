@@ -1,6 +1,6 @@
 /*-- scss:defaults --*/
 
-// Personal palette — deep slate + teal, warm amber accent.
+// Personal palette: deep slate + teal, warm amber accent.
 // Deliberately not the BK Advisors blue/red.
 $mk-ink:     #1f2933;   // body text
 $mk-slate:   #16303d;   // headings
@@ -41,7 +41,7 @@ main.content blockquote {
 }
 
 /* ============================================================
-   Home hero — headshot beside the intro (jhelvy-style)
+   Home hero: headshot beside the intro (jhelvy-style)
    ============================================================ */
 .mk-hero {
   display: flex;
@@ -196,7 +196,7 @@ main.content figcaption {
 .nav-footer, .footer { font-size: .9rem; }
 
 /* ============================================================
-   Specificity fixes — `main.content img` / `main.content p`
+   Specificity fixes: `main.content img` / `main.content p`
    are more specific than the component rules above, so the
    hero photo and the listing cards need to out-rank them.
    ============================================================ */

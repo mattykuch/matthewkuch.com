@@ -1,6 +1,6 @@
 ---
 title: "Projects"
-pagetitle: "Projects — Data Visualization in Global Health"
+pagetitle: "Projects: Data Visualization in Global Health"
 description: "Interactive data stories on measles, maternal mortality, HPV vaccination, preterm birth and causes of death in Africa."
 toc: false
 ---

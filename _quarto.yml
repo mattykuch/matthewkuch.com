@@ -15,13 +15,13 @@ project:
     - "CNAME"
     - "assets/**"
     - "!assets/matthew-kuch-cv.pdf"   # CV unpublished for now
-    - "lab/**"          # standalone analysis — keeps /lab/displacement-effect/ alive
+    - "lab/**"          # standalone analysis; keeps /lab/displacement-effect/ alive
     - ".nojekyll"
 
 website:
   title: "Matthew Kuch"
   site-url: "https://matthewkuch.com"     # drives sitemap.xml, robots.txt, absolute social URLs
-  description: "Writing on health financing, global health, political economy, data visualisation and supply chains, by management consultant Matthew Kuch."
+  description: "Writing on development finance, health financing, global health, political economy, data visualisation and supply chains, by management consultant Matthew Kuch."
   image: assets/matthew-kuch.png
   favicon: assets/favicon.svg
   open-graph: true
@@ -74,6 +74,10 @@ format:
     theme:
       - cosmo
       - theme/brand.scss
+    # Copy of Quarto 1.8's metadata.html partial: tab titles read "Page | Matthew Kuch"
+    # instead of Quarto's hard-coded "Page – Matthew Kuch". Re-copy if Quarto is bumped.
+    template-partials:
+      - theme/metadata.html
     toc: true
     toc-depth: 3
     canonical-url: true

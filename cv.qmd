@@ -1,6 +1,6 @@
 ---
 title: "CV"
-pagetitle: "CV — Global Health Management Consultant"
+pagetitle: "CV: Development Finance & Global Health Consultant"
 description: "Curriculum vitae of Matthew Kuch: management consultant in global health, previously Gavi, Clinton Health Access Initiative and Deloitte Consulting."
 toc: true
 toc-depth: 2
@@ -27,10 +27,10 @@ financing.
 Advisory work with global health clients on strategy, delivery and financial
 management. Selected engagements:
 
-- **Clinton Health Access Initiative, Papua New Guinea** (2025) — HPV vaccine
+- **Clinton Health Access Initiative, Papua New Guinea** (2025): HPV vaccine
   scale-up strategy for cervical cancer prevention.
-- **UNICEF** (2025) — polio vaccine management and last-mile delivery strategy.
-- **Gavi, the Vaccine Alliance** (2024) — grants and portfolio financial
+- **UNICEF** (2025): polio vaccine management and last-mile delivery strategy.
+- **Gavi, the Vaccine Alliance** (2024): grants and portfolio financial
   management.
 
 ### Programme Manager, Country Support {.mt-4}
@@ -86,10 +86,10 @@ management. Selected engagements:
 
 ## Skills
 
-**Analysis and tooling** — R (advanced), Excel (advanced), Quarto, SQL, GIS,
+**Analysis and tooling:** R (advanced), Excel (advanced), Quarto, SQL, GIS,
 SurveyCTO/ODK, D3.js and Svelte for interactive data visualisation.
 
-**Languages** — English.
+**Languages:** English.
 
 ## Contact
 

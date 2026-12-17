@@ -5,7 +5,7 @@ categories: [Health Financing]          # pick from the controlled list below
 image: "images/cover.jpg"               # drop a cover image into this post's images/ folder
 image-alt: "Describe the cover image in a few words."
 description: "One-sentence hook shown on the blog card and in search results."
-draft: true                             # HIDDEN until you DELETE this line — do that when the post is finished
+draft: true                             # HIDDEN until you DELETE this line; do that when the post is finished
 # author defaults to "Matthew Kuch" (set here only to override)
 ---
 

@@ -4,7 +4,7 @@ date: "2026-02-16"
 categories: [Tax & Domestic Resource Mobilisation, Health Financing]
 image: "images/cover.png"
 image-alt: "Chart comparing tax revenue with government health spending"
-description: "Of all the drivers of health spending — aid, debt, corruption, elections — the one that matters most is tax revenue. Uganda's anemic tap."
+description: "Of all the drivers of health spending (aid, debt, corruption, elections), the one that matters most is tax revenue. Uganda's anemic tap."
 ---
 
 There is a woman I buy fruit from, almost every week. She operates from a small wooden stand near my home, and she has been there for as long as I can remember. Mangoes in season, watermelon when it's hot, jackfruit when she can find it. She knows my order before I say it.

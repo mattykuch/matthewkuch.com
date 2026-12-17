@@ -4,7 +4,7 @@ date: "2025-10-07"
 categories: [Political Economy]
 image: "images/cover.png"
 image-alt: "Illustration of the politician's dilemma as a game-theory payoff matrix"
-description: "A game-theory look at why the political system rewards corruption and punishes honesty — and what it would take to change the rules."
+description: "A game-theory look at why the political system rewards corruption and punishes honesty, and what it would take to change the rules."
 ---
 
 Agnes Nandutu's career as a journalist was as respected and successful as they come.

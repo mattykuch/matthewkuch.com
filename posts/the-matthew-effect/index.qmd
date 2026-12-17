@@ -4,12 +4,12 @@ date: "2025-11-05"
 categories: [Political Economy, Global Health]
 image: "images/cover.png"
 image-alt: "Illustration of compounding advantage, where r is greater than g"
-description: "How R > g — the Matthew Effect — compounds advantage for a few and erases it for the most vulnerable, and why that makes the social sector essential."
+description: "How the Matthew Effect (R > g) compounds advantage for a few and erases it for the most vulnerable, and why that makes the social sector essential."
 ---
 
 There's a well-known line in the Gospel of Matthew (The Parable of The Talents) that reads:
 
-> *"For unto everyone who has, more will be given, and he will have an abundance. But from him who has not, even what he has will be taken away." — Matthew 25:29*
+> *"For unto everyone who has, more will be given, and he will have an abundance. But from him who has not, even what he has will be taken away." (Matthew 25:29)*
 
 I don't mean to start this post with a sermon, but it's a verse that runs through my head constantly as I write about topics I care about, especially: the need to direct more impact investments toward the social sector.
 
@@ -71,12 +71,12 @@ Governments must also adopt a more progressive tax policy to curb extreme wealth
 
 We, "the haves," cannot insulate ourselves from the consequences of a world defined by this stark divide. Rebalancing the system isn't just an act of compassion, it's really an act of collective survival. It is the only way to defuse the ticking time bomb and build an economy and systems that offers true abundance, not just for a few, but for all.
 
-*"...to whom much is given, much is expected." — Luke 12:48.*
+*"...to whom much is given, much is expected." (Luke 12:48)*
 
 ## Notes & References
 
 - Piketty, Thomas. *Capital in the Twenty-First Century*. Translated by Arthur Goldhammer, Belknap Press, 2017.
 - <https://www.dw.com/en/uganda-learns-hard-lessons-from-fatal-garbage-landslide/a-69995224>
-- <https://pudding.cool/2022/12/yard-sale/> — a fascinating visual essay describing the same idea
+- <https://pudding.cool/2022/12/yard-sale/>: a fascinating visual essay describing the same idea
 - <https://en.wikipedia.org/wiki/Capital_in_the_Twenty-First_Century>
-- It's not lost on me, as I wrote this piece, that my name is "Matthew", so maybe I have to provide a disclaimer, haha — I have no direct relation to this Effect…
+- It's not lost on me, as I wrote this piece, that my name is "Matthew", so maybe I have to provide a disclaimer, haha. I have no direct relation to this Effect…
