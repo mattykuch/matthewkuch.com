@@ -1,14 +1,14 @@
 ---
 title: "CV"
 pagetitle: "CV: Development Finance & Global Health Consultant"
-description: "Curriculum vitae of Matthew Kuch: management consultant in global health, previously Gavi, Clinton Health Access Initiative and Deloitte Consulting."
+description: "Curriculum vitae of Matthew Kuch: management consultant in development finance and global health, now on the investment team at the Beginnings Fund; previously Gavi, Clinton Health Access Initiative and Deloitte Consulting."
 toc: true
 toc-depth: 2
 ---
 
 [Download CV as PDF](assets/matthew-kuch-cv.pdf){.btn .btn-primary}
 
-Strategy and implementation management consultant with over 13 years across
+Strategy and implementation management consultant with over 14 years across
 private and public sector programmes. I work with global, national and local
 leadership teams, governments, development partners and donors on coordination
 and accountability systems, through technical assistance in strategy
@@ -21,14 +21,25 @@ financing.
 
 ## Experience
 
-### Partner and Strategic Advisor {.mt-4}
-**BK Advisors** · July 2024 – present
+### Programme Officer, Investments {.mt-4}
+**The Beginnings Fund** · January 2026 – present
+
+- Member of the investment team at a philanthropic fund working with African
+  governments to end preventable maternal and newborn deaths.
+- Co-design country investment plans with Ministries of Health and development
+  partners.
+- Support grants management of the resulting investments over the lifetime of
+  each grant.
+
+### Principal and Co-Founder {.mt-4}
+**BK Advisors** · July 2024 – 2026
 
 Advisory work with global health clients on strategy, delivery and financial
 management. Selected engagements:
 
-- **Clinton Health Access Initiative, Papua New Guinea** (2025): HPV vaccine
-  scale-up strategy for cervical cancer prevention.
+- **Clinton Health Access Initiative, Papua New Guinea** (May – December 2025):
+  hired by CHAI as Programme Lead for the HPV vaccine introduction strategy for
+  cervical cancer prevention, based in Port Moresby.
 - **UNICEF** (2025): polio vaccine management and last-mile delivery strategy.
 - **Gavi, the Vaccine Alliance** (2024): grants and portfolio financial
   management.
