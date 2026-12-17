@@ -46,13 +46,14 @@ main.content blockquote {
 .mk-hero {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;   // photo sits level with the name, not centred on the whole text column
   gap: 2.5rem;
   padding: 1rem 0 2.5rem;
 }
 .mk-hero__photo {
   flex: 0 0 260px;
   max-width: 260px;
+  margin-top: 1.5rem;
 }
 .mk-hero__photo img {
   width: 100%;
